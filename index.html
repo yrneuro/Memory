@@ -1,0 +1,3330 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEMORY LAB - 말랑두뇌 과학 실험실</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Jua&family=Pretendard:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #FFFDF9;
+      --mint: #E3F9F1;
+      --mint-strong: #58D6A3;
+      --peach: #FFE8E0;
+      --peach-strong: #FF8C69;
+      --lavender: #EFE8FF;
+      --lavender-strong: #A67CFF;
+      --butter: #FFF6D6;
+      --butter-strong: #FFD147;
+      --sky: #E0F2FE;
+      --sky-strong: #38BDF8;
+      --ink: #2D3436;
+      --cocoa: #4A3525;
+    }
+
+    body {
+      font-family: 'Inter', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #EEF7E8;
+      background-image:
+        radial-gradient(rgba(134, 200, 145, 0.28) 2px, transparent 2px),
+        radial-gradient(rgba(255, 248, 224, 0.85) 100%, transparent 100%);
+      background-size: 28px 28px, 100% 100%;
+      color: var(--ink);
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .font-game {
+      font-family: 'Jua', sans-serif;
+      letter-spacing: 0.02em;
+    }
+
+    .acnh-badge {
+      background: #FFFDF5;
+      border: 2.5px solid #8A6A4B;
+      border-radius: 999px;
+      box-shadow: 0 3px 0 rgba(138, 106, 75, 0.25);
+    }
+
+    .acnh-wood {
+      background: #FFFDF5;
+      border: 3px solid #9E7B56;
+      border-radius: 1.75rem;
+      box-shadow: 0 6px 0 rgba(158, 123, 86, 0.22);
+    }
+
+    .lab-shelf-slot {
+      background: linear-gradient(180deg, #F6EEDD 0%, #EADBC0 100%);
+      border: 2px dashed #B5926B;
+      border-radius: 1rem;
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s ease;
+    }
+    .lab-shelf-slot.filled {
+      border-style: solid;
+      border-color: #8A6A4B;
+      background: #FFFDF7;
+      box-shadow: 0 3px 0 rgba(138, 106, 75, 0.2);
+    }
+
+    @keyframes bubbleFloat {
+      0%, 100% { transform: translateY(0px); opacity: 0.85; }
+      50% { transform: translateY(-5px); opacity: 0.35; }
+    }
+    .anim-bubble { animation: bubbleFloat 2.4s ease-in-out infinite; }
+
+    /* 3D 입체 버튼 스타일 */
+    .btn-3d {
+      border: 2.5px solid #2D3436;
+      box-shadow: 0 4px 0 #2D3436;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+    .btn-3d:hover:not(:disabled) {
+      filter: brightness(1.03);
+    }
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 0 0 #2D3436;
+    }
+    .btn-3d:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .card-3d {
+      background: #FFFFFF;
+      border: 2.5px solid #2D3436;
+      box-shadow: 0 6px 0 rgba(45, 52, 54, 0.15);
+      border-radius: 1.5rem;
+    }
+
+    .lab-title-stroke {
+      color: #593A22;
+      text-shadow:
+        -2px -2px 0 #FFFDF8,
+         2px -2px 0 #FFFDF8,
+        -2px  2px 0 #FFFDF8,
+         2px  2px 0 #FFFDF8,
+         0px  4px 0 rgba(89, 58, 34, 0.22);
+    }
+
+    .pillar-card {
+      background: #FFFFFF;
+      border-radius: 1.75rem;
+      border-width: 5px;
+      border-style: solid;
+      box-shadow: 0 8px 0 rgba(74, 53, 37, 0.14);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .pillar-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 0 rgba(74, 53, 37, 0.18);
+    }
+
+    .start-cta-btn {
+      background: linear-gradient(180deg, #FF948A 0%, #F46A62 100%);
+      border: 3px solid #6E342E;
+      box-shadow: 0 6px 0 #9E433C, 0 10px 18px rgba(74, 53, 37, 0.18);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.12s ease;
+      cursor: pointer;
+    }
+    .start-cta-btn:hover {
+      filter: brightness(1.03);
+      transform: translateY(-2px);
+    }
+    .start-cta-btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #9E433C;
+    }
+
+    .speech-bubble {
+      position: relative;
+      background: #FFFDF9;
+      border: 2.5px solid #593A22;
+      border-radius: 1.5rem;
+      box-shadow: 0 5px 0 rgba(89, 58, 34, 0.14);
+    }
+
+    /* 마스코트 애니메이션 */
+    @keyframes mascotIdle {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(1.5deg); }
+    }
+    @keyframes mascotHappy {
+      0%, 100% { transform: translateY(0) scale(1); }
+      30% { transform: translateY(-16px) scale(1.08, 0.94); }
+      65% { transform: translateY(-5px) scale(0.97, 1.04); }
+    }
+    @keyframes mascotSad {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      25% { transform: translateX(-8px) rotate(-5deg); }
+      50% { transform: translateX(8px) rotate(5deg); }
+      75% { transform: translateX(-5px) rotate(-3deg); }
+    }
+    @keyframes screenShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.93) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .anim-idle { animation: mascotIdle 3s ease-in-out infinite; }
+    .anim-happy { animation: mascotHappy 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .anim-sad { animation: mascotSad 0.45s ease-in-out; }
+    .anim-shake { animation: screenShake 0.4s ease-in-out; }
+    .anim-pop { animation: popIn 0.25s ease-out forwards; }
+
+    /* 시퀀스 타일 */
+    .seq-pad {
+      border: 3px solid #2D3436;
+      box-shadow: 0 5px 0 #2D3436;
+      transition: transform 0.1s ease, background-color 0.12s ease, box-shadow 0.12s ease;
+      cursor: pointer;
+    }
+    .seq-pad:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 #2D3436;
+    }
+    .seq-pad.lit {
+      background-color: #FFD147 !important;
+      transform: scale(0.96);
+      box-shadow: 0 0 22px #FFD147, inset 0 0 10px #FFFFFF !important;
+    }
+
+    /* 카드 매칭 뒤집기 */
+    .match-tile {
+      border: 2.5px solid #2D3436;
+      box-shadow: 0 4px 0 #2D3436;
+      transition: transform 0.18s ease, background-color 0.2s ease;
+      cursor: pointer;
+    }
+    .match-tile:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #2D3436;
+    }
+    .match-tile.face-down {
+      background: linear-gradient(135deg, #FF9E80 0%, #FFCCBC 100%);
+    }
+    .match-tile.face-up {
+      background: #FFFFFF;
+    }
+    .match-tile.matched {
+      background: #E3F9F1;
+      border-color: #10B981;
+      box-shadow: 0 2px 0 #10B981;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== 상단 고정 헤더 ==================== -->
+  <header class="sticky top-0 z-30 bg-[#FFFDF9]/90 backdrop-blur-md border-b-2 border-[#593A22]/15 px-3 sm:px-6 py-2.5">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <!-- 브랜드 로고 -->
+      <button type="button" onclick="window.switchTab('home')" class="flex items-center gap-2.5 text-left focus:outline-none group">
+        <div class="w-10 h-10 rounded-2xl bg-[#FFF6D6] border-2.5 border-[#2D3436] shadow-[0_3px_0_#2D3436] flex items-center justify-center text-xl group-hover:scale-105 transition-transform">
+          🧠
+        </div>
+        <div>
+          <div class="font-game text-xl sm:text-2xl leading-none text-[#593A22]">MEMORY LAB</div>
+          <div class="text-[11px] font-bold text-[#7A6251]">말랑두뇌 과학 실험실 · 20302 강희현 · 20321 정유림</div>
+        </div>
+      </button>
+
+      <!-- 상단 유틸 & 상태 배지들 -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <!-- 레벨 & 별 -->
+        <div class="hidden md:flex bg-white border-2 border-[#593A22]/30 rounded-full px-3 py-1 items-center gap-2 text-xs font-extrabold">
+          <span id="ui-level" class="bg-[#E3F9F1] text-[#2D3436] px-2 py-0.5 rounded-full">Lv.1</span>
+          <span id="ui-xp-label" class="text-[#7A6251]">65/100</span>
+          <div class="w-14 h-2 bg-[#F2E6D5] rounded-full overflow-hidden">
+            <div id="ui-xp-bar" class="h-full bg-[#58D6A3] transition-all duration-300" style="width: 65%"></div>
+          </div>
+          <span>⭐ <strong id="ui-stars">12</strong></span>
+          <span class="hidden lg:inline">🔥 <strong id="ui-streak">3일</strong></span>
+        </div>
+
+        <button type="button" onclick="window.switchTab('stats')"
+          class="bg-white hover:bg-[#FFF8EB] text-[#593A22] border-2 border-[#593A22]/35 rounded-full px-3 py-1.5 text-xs sm:text-sm font-extrabold shadow-[0_2px_0_rgba(89,58,34,0.12)] flex items-center gap-1.5 cursor-pointer">
+          <span>👤</span><span>내 기록</span>
+        </button>
+
+        <button type="button" onclick="window.openLabShop()"
+          class="bg-[#FFF6D6] hover:bg-[#FEEBA8] text-[#593A22] border-2 border-[#8A6A4B] rounded-full px-3 py-1.5 text-xs sm:text-sm font-extrabold shadow-[0_2px_0_rgba(138,106,75,0.2)] flex items-center gap-1.5 cursor-pointer">
+          <span>🍃</span><span>꾸미기</span>
+        </button>
+
+        <button type="button" id="btn-sound" onclick="window.toggleSound()"
+          class="bg-white hover:bg-[#FFF8EB] text-[#593A22] border-2 border-[#593A22]/35 rounded-full px-3 py-1.5 text-xs sm:text-sm font-extrabold shadow-[0_2px_0_rgba(89,58,34,0.12)] flex items-center gap-1.5 cursor-pointer">
+          <span>⚙️</span><span>설정</span>
+        </button>
+
+        <button type="button" onclick="window.openHelpModal()"
+          class="bg-white hover:bg-[#FFF8EB] text-[#593A22] border-2 border-[#593A22]/35 rounded-full px-3 py-1.5 text-xs sm:text-sm font-extrabold shadow-[0_2px_0_rgba(89,58,34,0.12)] flex items-center gap-1.5 cursor-pointer">
+          <span>❓</span><span>도움말</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 메인 컨테이너 ==================== -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-5 pb-16">
+
+    <!-- 상단 메인 내비게이션 탭 -->
+    <nav id="main-tabs" class="grid grid-cols-3 gap-2 sm:gap-3 mb-5">
+      <button type="button" id="tab-btn-home" onclick="window.switchTab('home')"
+        class="btn-3d py-2 sm:py-2.5 px-2 rounded-2xl font-game text-sm sm:text-base flex items-center justify-center gap-1.5 bg-[#FFF6D6]">
+        <span>🏠</span><span>실험실 홈</span>
+      </button>
+      <button type="button" id="tab-btn-lab" onclick="window.switchTab('lab')"
+        class="btn-3d py-2 sm:py-2.5 px-2 rounded-2xl font-game text-sm sm:text-base flex items-center justify-center gap-1.5 bg-white">
+        <span>🔬</span><span>과학 실험실</span>
+      </button>
+      <button type="button" id="tab-btn-stats" onclick="window.switchTab('stats')"
+        class="btn-3d py-2 sm:py-2.5 px-2 rounded-2xl font-game text-sm sm:text-base flex items-center justify-center gap-1.5 bg-white">
+        <span>📊</span><span>분석 리포트</span>
+      </button>
+    </nav>
+
+    <!-- ==================== TAB 1: 트레이닝 홈 ==================== -->
+    <section id="section-home" class="anim-pop space-y-5">
+      <!-- 상단: 왼편 교수 캐릭터 + 말풍선 / 중앙 MEMORY LAB 타이틀 & 중앙 뇌 마스코트 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+        <!-- 좌측 안내 캐릭터 & 말풍선 -->
+        <div class="lg:col-span-4 flex items-center gap-2.5">
+          <div id="home-guide-mascot" onclick="window.pokeMascot()" title="말랑 조수를 눌러보세요!"
+            class="w-24 h-24 sm:w-28 sm:h-28 flex-shrink-0 anim-idle cursor-pointer">
+            <svg id="home-guide-svg" viewBox="0 0 140 140" class="w-full h-full">
+              <!-- JS 코스튬 및 방치 먼지 상태 렌더링 -->
+            </svg>
+          </div>
+          <div class="speech-bubble p-3 sm:p-3.5 flex-1">
+            <p id="home-speech" class="text-xs sm:text-sm font-extrabold leading-snug text-[#4A3525]">
+              안녕! 여기는 <span class="text-[#E05A47]">MEMORY LAB!</span> 게임하고, 배우고, 복습하며 내 기억력을 키워 보자!
+            </p>
+            <div class="mt-1.5 flex items-center justify-end gap-1.5">
+              <button type="button" id="btn-sim-dust" onclick="event.stopPropagation(); window.toggleNeglectSim();"
+                class="text-[10px] font-extrabold bg-[#F3F4F6] text-[#6B7280] hover:bg-[#E5E7EB] px-2 py-0.5 rounded-full border border-[#9CA3AF] cursor-pointer">
+                👀 방치 모습 보기
+              </button>
+              <button type="button" id="btn-clean-dust" onclick="event.stopPropagation(); window.cleanGuideDust();"
+                class="hidden text-[10px] font-extrabold bg-[#E3F9F1] text-[#059669] px-2 py-0.5 rounded-full border border-[#059669] cursor-pointer">
+                🧹 먼지 닦기
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 중앙 타이틀 & 중앙 뇌 마스코트 -->
+        <div class="lg:col-span-8 flex flex-col items-center text-center">
+          <div id="home-mascot" onclick="window.pokeMascot()" title="말랑두뇌 마스코트를 눌러보세요!"
+            class="cursor-pointer flex flex-col items-center">
+            <!-- 상단 작은 핑크 뇌 아이콘 -->
+            <svg viewBox="0 0 80 42" class="w-14 h-7 -mb-1">
+              <path d="M16 32 C8 30, 8 16, 20 14 C22 5, 36 4, 40 11 C44 4, 58 5, 60 14 C72 16, 72 30, 64 32 C62 39, 48 40, 40 36 C32 40, 18 39, 16 32 Z"
+                    fill="#FFB7C5" stroke="#593A22" stroke-width="3.5" stroke-linejoin="round" />
+              <path d="M31 23 Q34 20 37 23" fill="none" stroke="#593A22" stroke-width="2.5" stroke-linecap="round" />
+              <path d="M43 23 Q46 20 49 23" fill="none" stroke="#593A22" stroke-width="2.5" stroke-linecap="round" />
+            </svg>
+
+            <!-- MEMORY LAB 컬러 타이틀 -->
+            <div class="font-game text-4xl sm:text-6xl leading-none flex items-center justify-center flex-wrap gap-0.5">
+              <span class="lab-title-stroke">MEMORY</span>
+              <span class="inline-block bg-[#FFB7C5] text-white border-2.5 border-[#593A22] rounded-xl px-2 py-0.5 text-2xl sm:text-4xl shadow-[0_3px_0_#593A22] -rotate-2">L</span>
+              <span class="inline-block bg-[#7CC6FE] text-white border-2.5 border-[#593A22] rounded-xl px-2 py-0.5 text-2xl sm:text-4xl shadow-[0_3px_0_#593A22] rotate-1">A</span>
+              <span class="inline-block bg-[#7CE0B5] text-white border-2.5 border-[#593A22] rounded-xl px-2 py-0.5 text-2xl sm:text-4xl shadow-[0_3px_0_#593A22] -rotate-1">B</span>
+            </div>
+
+            <div class="mt-2 bg-[#FFFDF7] border-2 border-[#593A22]/25 rounded-full px-4 py-1 text-xs sm:text-sm font-extrabold text-[#593A22] shadow-xs flex items-center gap-2">
+              <span>게임으로 기억하고, 반복으로 더 오래 기억해요!</span>
+              <span id="brain-stage-badge" class="bg-[#FFE8EE] text-[#B83256] border border-[#F5A8B8] px-2 py-0.5 rounded-full text-[11px]">평평뇌</span>
+            </div>
+
+            <!-- 중앙 뇌 캐릭터 (평평뇌 → 볼록뇌 → 짜글뇌 진화) -->
+            <div class="w-28 h-24 sm:w-32 sm:h-28 mt-1 anim-idle">
+              <svg id="home-brain-svg" viewBox="0 0 160 130" class="w-full h-full">
+                <!-- JS 누적 XP 기반 3단계 진화 렌더링 -->
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4대 핵심 필러 카드 (게임하기 · 학습하기 · 복습하기 · 분석하기) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+        <!-- ① 게임하기 (핑크 보더) -->
+        <div onclick="window.openGameSetup('sequence', false)" role="button" tabindex="0"
+          class="pillar-card border-[#F5A8B8] p-4 flex flex-col justify-between text-center cursor-pointer">
+          <div>
+            <div class="flex items-center justify-center gap-1.5 font-game text-2xl text-[#593A22] mb-1.5">
+              <span>🎮</span><span>게임하기</span>
+            </div>
+            <p class="text-xs sm:text-sm font-bold text-[#63564B] leading-snug mb-3">
+              재미있는<br>기억력 미니 게임!
+            </p>
+          </div>
+          <div class="flex items-center justify-center gap-2 py-2 bg-[#FFF8F9] rounded-2xl border border-[#F5A8B8]/50">
+            <span class="w-8 h-8 rounded-lg bg-[#E0F2FE] border-2 border-[#593A22] flex items-center justify-center text-sm font-extrabold">⊞</span>
+            <span class="w-8 h-8 rounded-lg bg-[#EFE8FF] border-2 border-[#593A22] flex items-center justify-center text-sm">⭐</span>
+            <span class="w-8 h-8 rounded-lg bg-[#FFF6D6] border-2 border-[#593A22] flex items-center justify-center text-xs font-extrabold">123</span>
+          </div>
+          <div class="mt-3 flex gap-1.5">
+            <button type="button" onclick="event.stopPropagation(); window.openGameSetup('sequence', false)"
+              class="flex-1 bg-[#FFE8EE] hover:bg-[#FFD6E0] text-[#593A22] border-2 border-[#593A22]/30 rounded-xl py-1.5 text-xs font-extrabold cursor-pointer">
+              시퀀스 🎹
+            </button>
+            <button type="button" onclick="event.stopPropagation(); window.openGameSetup('matching', false)"
+              class="flex-1 bg-[#FFE8E0] hover:bg-[#FFD6C7] text-[#593A22] border-2 border-[#593A22]/30 rounded-xl py-1.5 text-xs font-extrabold cursor-pointer">
+              카드짝 🧩
+            </button>
+          </div>
+        </div>
+
+        <!-- ② 학습하기 (머스타드/옐로우 보더) -->
+        <div onclick="window.openGameSetup('vocab', false)" role="button" tabindex="0"
+          class="pillar-card border-[#F3C969] p-4 flex flex-col justify-between text-center cursor-pointer">
+          <div>
+            <div class="flex items-center justify-center gap-1.5 font-game text-2xl text-[#593A22] mb-1.5">
+              <span>📖</span><span>학습하기</span>
+            </div>
+            <p class="text-xs sm:text-sm font-bold text-[#63564B] leading-snug mb-3">
+              내가 원하는 내용을<br>학습 카드로!
+            </p>
+          </div>
+          <div class="flex items-center justify-center py-2 bg-[#FFFDF4] rounded-2xl border border-[#F3C969]/50">
+            <div class="relative flex items-center justify-center w-20 h-9">
+              <span class="w-10 h-8 rounded-lg bg-[#E0F2FE] border-2 border-[#593A22] -rotate-12 -mr-3"></span>
+              <span class="w-12 h-9 rounded-lg bg-white border-2 border-[#593A22] z-10 flex items-center justify-center text-base">🌱</span>
+            </div>
+          </div>
+          <div class="mt-3 flex gap-1.5">
+            <button type="button" onclick="event.stopPropagation(); window.openGameSetup('vocab', false)"
+              class="flex-1 bg-[#FFF6D6] hover:bg-[#FEEBA8] text-[#593A22] border-2 border-[#593A22]/30 rounded-xl py-1.5 text-xs font-extrabold cursor-pointer">
+              수능단어 🔤
+            </button>
+            <button type="button" onclick="event.stopPropagation(); window.openGameSetup('semantic', false)"
+              class="flex-1 bg-[#EFE8FF] hover:bg-[#E2D6FF] text-[#593A22] border-2 border-[#593A22]/30 rounded-xl py-1.5 text-xs font-extrabold cursor-pointer">
+              개념퀴즈 🔮
+            </button>
+          </div>
+        </div>
+
+        <!-- ③ 복습하기 (민트/그린 보더) -->
+        <div onclick="window.openGameSetup('vocab', true)" role="button" tabindex="0"
+          class="pillar-card border-[#9AD89B] p-4 flex flex-col justify-between text-center cursor-pointer">
+          <div>
+            <div class="flex items-center justify-center gap-1.5 font-game text-2xl text-[#593A22] mb-1.5">
+              <span>🗓️</span><span>복습하기</span>
+            </div>
+            <p class="text-xs sm:text-sm font-bold text-[#63564B] leading-snug mb-3">
+              잊지 않도록<br>주기적으로 복습!
+            </p>
+          </div>
+          <div class="flex items-center justify-center py-2 bg-[#F4FBF4] rounded-2xl border border-[#9AD89B]/50">
+            <div class="bg-white border-2 border-[#593A22] rounded-xl px-3 py-1 flex items-center gap-1.5 text-xs font-extrabold text-[#10B981]">
+              <span>✓</span><span>✓</span><span>✓</span>
+            </div>
+          </div>
+          <div class="mt-3 flex gap-1.5">
+            <button type="button" onclick="event.stopPropagation(); window.openGameSetup('vocab', true)"
+              class="flex-1 bg-[#E3F9F1] hover:bg-[#C8F2E2] text-[#593A22] border-2 border-[#593A22]/30 rounded-xl py-1.5 text-xs font-extrabold cursor-pointer">
+              단어복습 (<span id="home-vocab-wrong">3</span>)
+            </button>
+            <button type="button" onclick="event.stopPropagation(); window.openGameSetup('semantic', true)"
+              class="flex-1 bg-[#E0F2FE] hover:bg-[#CBE9FE] text-[#593A22] border-2 border-[#593A22]/30 rounded-xl py-1.5 text-xs font-extrabold cursor-pointer">
+              개념복습 (<span id="home-sem-wrong">2</span>)
+            </button>
+          </div>
+        </div>
+
+        <!-- ④ 분석하기 (라벤더 보더) -->
+        <div onclick="window.switchTab('stats')" role="button" tabindex="0"
+          class="pillar-card border-[#C4AEE8] p-4 flex flex-col justify-between text-center cursor-pointer">
+          <div>
+            <div class="flex items-center justify-center gap-1.5 font-game text-2xl text-[#593A22] mb-1.5">
+              <span>📈</span><span>분석하기</span>
+            </div>
+            <p class="text-xs sm:text-sm font-bold text-[#63564B] leading-snug mb-3">
+              내 학습과 기억의 변화를<br>데이터로 확인!
+            </p>
+          </div>
+          <div class="flex items-center justify-center py-2 bg-[#F8F5FE] rounded-2xl border border-[#C4AEE8]/50">
+            <span class="text-2xl">📊</span>
+          </div>
+          <div class="mt-3 flex gap-1.5">
+            <button type="button" onclick="event.stopPropagation(); window.switchTab('stats')"
+              class="flex-1 bg-[#EFE8FF] hover:bg-[#E1D5FF] text-[#593A22] border-2 border-[#593A22]/30 rounded-xl py-1.5 text-xs font-extrabold cursor-pointer">
+              능력치 📊
+            </button>
+            <button type="button" onclick="event.stopPropagation(); window.switchTab('lab')"
+              class="flex-1 bg-[#FFF6D6] hover:bg-[#FEEBA8] text-[#593A22] border-2 border-[#593A22]/30 rounded-xl py-1.5 text-xs font-extrabold cursor-pointer">
+              과학실험 🔬
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 하단 3단 레이아웃: 좌측 클립보드(오늘의 도전!) · 중앙 [▶ 시작하기] · 우측 카드(나의 학습 현황) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center pt-1">
+        <!-- 좌측: 오늘의 도전! 클립보드 -->
+        <div class="lg:col-span-4 relative">
+          <div class="bg-[#FFFDF8] border-3 border-[#8C5A32] rounded-2xl p-4 shadow-[0_6px_0_rgba(140,90,50,0.2)]">
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex items-center gap-1.5 font-game text-lg text-[#593A22]">
+                <span class="w-6 h-6 rounded-full bg-[#FFD147] border-2 border-[#593A22] inline-flex items-center justify-center text-xs">★</span>
+                <span>오늘의 도전!</span>
+              </div>
+              <span class="text-[11px] font-extrabold text-[#8C5A32] bg-[#FFF6D6] px-2 py-0.5 rounded-full">AUTO</span>
+            </div>
+            <div id="home-missions" class="space-y-1.5">
+              <!-- JS 동적 렌더링 -->
+            </div>
+          </div>
+        </div>
+
+        <!-- 중앙: 시작하기 CTA 버튼 + 마스코트 포인트 -->
+        <div class="lg:col-span-4 flex flex-col items-center justify-center py-2">
+          <div class="flex items-center gap-2">
+            <span class="text-2xl font-extrabold text-[#F59E0B] -rotate-12 select-none">✦</span>
+            <button type="button" onclick="window.openActivityPicker()"
+              class="start-cta-btn px-8 sm:px-10 py-3.5 sm:py-4 rounded-full font-game text-2xl sm:text-3xl text-white flex items-center gap-2.5">
+              <span class="text-xl sm:text-2xl">▶</span>
+              <span>시작하기</span>
+            </button>
+            <span class="text-2xl font-extrabold text-[#F59E0B] rotate-12 select-none">✦</span>
+          </div>
+          <div class="mt-2 text-xs font-extrabold text-[#7A6251] flex items-center gap-2">
+            <span>🧠 두뇌 지수 <strong id="home-brain-idx" class="text-[#593A22]">76</strong>점</span>
+            <span>·</span>
+            <span>🔤 단어 <strong id="home-vocab-mastered" class="text-[#593A22]">0</strong>/60</span>
+          </div>
+        </div>
+
+        <!-- 우측: 나의 학습 현황 카드 -->
+        <div class="lg:col-span-4">
+          <div class="bg-[#FFFDF8] border-3 border-[#8C5A32] rounded-2xl p-4 shadow-[0_6px_0_rgba(140,90,50,0.2)] space-y-2.5">
+            <div class="flex items-center gap-1.5 font-game text-lg text-[#593A22]">
+              <span>📊</span>
+              <span>나의 학습 현황</span>
+            </div>
+
+            <div class="flex items-center justify-between text-xs sm:text-sm font-extrabold">
+              <span class="flex items-center gap-1.5 text-[#4A3525]">
+                <span class="text-[#10B981]">◉</span><span>학습한 항목</span>
+              </span>
+              <span id="home-learned-items" class="text-[#2D3436]">24개</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 text-xs sm:text-sm font-extrabold">
+              <span class="flex items-center gap-1.5 text-[#4A3525] whitespace-nowrap">
+                <span>🌼</span><span>복습 진행률</span>
+              </span>
+              <div class="flex items-center gap-2 flex-1 justify-end">
+                <div class="w-24 sm:w-28 h-3.5 bg-[#EFE6D8] rounded-full overflow-hidden border border-[#593A22]/30">
+                  <div id="home-review-bar" class="h-full bg-[#68C453] transition-all duration-300" style="width: 67%"></div>
+                </div>
+                <span id="home-review-pct" class="text-[#2D3436] w-9 text-right">67%</span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between text-xs sm:text-sm font-extrabold">
+              <span class="flex items-center gap-1.5 text-[#4A3525]">
+                <span class="text-[#F59E0B]">★</span><span>최근 정답률</span>
+              </span>
+              <span id="home-recent-acc" class="text-[#2D3436]">85%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 말랑 연구소 꾸미기 진열대 (모동숲 감성) -->
+      <div class="acnh-wood p-4 sm:p-5 space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#4E7E57] bg-[#E3F5E4] border border-[#7DB885] px-2.5 py-0.5 rounded-full">
+              <span>🍃</span><span>마이 말랑 연구실 (인테리어 모드)</span>
+            </div>
+            <p class="text-xs font-bold text-[#7A6251] mt-1">모은 별(⭐)로 가구와 벽지를 모아 나만의 귀여운 연구실을 꾸며 보세요!</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="window.cycleRoomTheme()"
+              class="btn-3d bg-[#FFFDF8] hover:bg-[#FFF6D6] px-3 py-2 rounded-2xl font-game text-xs sm:text-sm text-[#593A22]">
+              🎨 벽지 변경
+            </button>
+            <button type="button" onclick="window.openLabShop()"
+              class="btn-3d bg-[#9AE19D] hover:bg-[#87D68B] px-4 py-2 rounded-2xl font-game text-xs sm:text-sm text-[#3E5C42]">
+              가구 상점 & 배치 🛍️
+            </button>
+          </div>
+        </div>
+
+        <!-- 실제 방처럼 꾸며지는 일러스트 SVG 디오라마 룸 (책상 위 안경 쓴 흰색 캐릭터 없음) -->
+        <div id="home-room-diorama" class="w-full overflow-hidden rounded-2xl border-3 border-[#8A6A4B] shadow-inner">
+          <!-- JS에서 커스텀 SVG 방 렌더링 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 게임 플레이 전용 스테이지 ==================== -->
+    <section id="section-game" class="hidden anim-pop">
+      <div id="game-card-shell" class="card-3d p-4 sm:p-6 bg-white max-w-3xl mx-auto">
+        <!-- 상단 HUD -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b-2 border-[#2D3436]/15">
+          <button type="button" onclick="window.exitGame()" class="btn-3d bg-white px-3 py-1.5 rounded-xl font-bold text-sm flex items-center gap-1">
+            <span>←</span><span>로비로</span>
+          </button>
+
+          <div class="flex flex-wrap items-center gap-1.5 sm:gap-2.5">
+            <span id="hud-diff-tag" class="bg-[#FFF6D6] border-2 border-[#2D3436] px-2.5 py-1 rounded-xl font-game text-xs sm:text-sm">
+              보통 1.3x
+            </span>
+            <span class="bg-[#FFFDF9] border-2 border-[#2D3436] px-2.5 py-1 rounded-xl font-game text-xs sm:text-sm">
+              ROUND <strong id="hud-round" class="text-[#0284C7]">1/5</strong>
+            </span>
+            <span class="bg-[#FFE8E0] border-2 border-[#2D3436] px-2.5 py-1 rounded-xl font-game text-xs sm:text-sm">
+              🔥 <span id="hud-combo">0</span> COMBO
+            </span>
+            <span class="bg-[#E3F9F1] border-2 border-[#2D3436] px-2.5 py-1 rounded-xl font-game text-xs sm:text-sm">
+              점수 <span id="hud-score">0</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- 진행도 바 -->
+        <div class="w-full h-3 bg-gray-100 rounded-full overflow-hidden border-2 border-[#2D3436] my-3.5">
+          <div id="hud-progress" class="h-full bg-gradient-to-r from-[#58D6A3] via-[#FFD147] to-[#FF8C69] transition-all duration-300" style="width: 0%"></div>
+        </div>
+
+        <!-- 실시간 마스코트 피드백 바 -->
+        <div class="flex items-center gap-3 bg-[#FFFDF9] border-2 border-[#2D3436]/20 rounded-2xl p-3 mb-5">
+          <div id="game-mascot-avatar" class="w-12 h-12 rounded-2xl bg-[#FFB7C5] border-2 border-[#2D3436] flex items-center justify-center text-2xl flex-shrink-0">
+            🤓
+          </div>
+          <div class="flex-1 min-w-0">
+            <div id="game-phase-badge" class="text-xs font-extrabold text-[#0284C7] uppercase tracking-wider">READY</div>
+            <p id="game-mascot-text" class="text-xs sm:text-sm font-bold text-[#2D3436] leading-snug">준비하세요! 곧 트레이닝이 시작됩니다.</p>
+          </div>
+          <div id="hud-timer-pill" class="hidden bg-[#FF8C69] border-2 border-[#2D3436] px-3 py-1 rounded-xl font-game text-base sm:text-lg flex-shrink-0">
+            ⏱ <span id="hud-timer-sec">10</span>s
+          </div>
+        </div>
+
+        <!-- 동적 게임 보드 영역 -->
+        <div id="game-arena" class="min-h-[290px] flex flex-col items-center justify-center">
+          <!-- 게임별 보드 렌더링 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: 기억력 과학 실험실 ==================== -->
+    <section id="section-lab" class="hidden anim-pop space-y-6">
+      <div class="card-3d p-5 sm:p-6 bg-gradient-to-r from-[#E0F2FE] via-white to-[#EFE8FF]">
+        <div class="flex items-center justify-between gap-4">
+          <div>
+            <span class="inline-block bg-white border-2 border-[#2D3436] rounded-full px-3 py-0.5 text-xs font-extrabold mb-2">
+              🔬 인지과학 탐구 실험 모듈
+            </span>
+            <h1 class="font-game text-2xl sm:text-3xl text-[#2D3436]">기억력 과학 실험실</h1>
+            <p class="text-xs sm:text-sm text-[#636E72] font-semibold mt-1">
+              인간의 단기 기억 한계와 정보 부호화 방식에 따른 기억 효율 차이를 직접 실험하고 데이터로 검증하세요!
+            </p>
+          </div>
+          <div class="text-5xl hidden sm:block">🧬</div>
+        </div>
+      </div>
+
+      <!-- 실험 선택 메뉴 -->
+      <div id="lab-cards-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- 실험 01: 청킹 효과 -->
+        <div class="card-3d p-6 bg-white flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="bg-[#FFF6D6] border-2 border-[#2D3436] px-3 py-1 rounded-xl text-xs font-extrabold">실험 01 · 작업 기억 용량</span>
+              <span class="text-2xl">🔢</span>
+            </div>
+            <h3 class="font-game text-2xl mb-2">청킹(Chunking) 효과 검증 실험</h3>
+            <p class="text-sm text-[#636E72] leading-relaxed mb-4">
+              조지 밀러(George Miller)의 <strong>'마법의 숫자 7±2'</strong> 이론을 검증합니다. 무작위 12자리 숫자를 통째로 외울 때와 4자리씩 3덩어리로 묶어 외울 때의 정확도 차이를 비교합니다.
+            </p>
+            <div class="bg-[#FFFDF9] border-2 border-[#2D3436]/15 rounded-xl p-3 text-xs space-y-1 mb-5">
+              <div class="font-bold text-[#2D3436]">📋 실험 절차</div>
+              <div class="text-[#636E72]">1단계: 비구조화 12자리 숫자 암기 (예: 839204715628)</div>
+              <div class="text-[#636E72]">2단계: 4자리 청킹 구조화 숫자 암기 (예: 8392 - 0471 - 5628)</div>
+              <div class="text-[#636E72]">3단계: 두 조건의 회상 정확도 비교 및 그래프로 확인</div>
+            </div>
+          </div>
+          <button type="button" onclick="window.startExperiment('chunking')"
+            class="btn-3d bg-[#FFD147] w-full py-3.5 rounded-2xl font-game text-lg">
+            실험 01 시작하기 🧪
+          </button>
+        </div>
+
+        <!-- 실험 02: 시각 vs 언어 기억 비교 -->
+        <div class="card-3d p-6 bg-white flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="bg-[#E0F2FE] border-2 border-[#2D3436] px-3 py-1 rounded-xl text-xs font-extrabold">실험 02 · 이중 부호화 이론</span>
+              <span class="text-2xl">👁️‍🗨️</span>
+            </div>
+            <h3 class="font-game text-2xl mb-2">시각 이미지 vs 언어 텍스트 비교</h3>
+            <p class="text-sm text-[#636E72] leading-relaxed mb-4">
+              알란 파이비오(Allan Paivio)의 <strong>이중 부호화 이론(Dual Coding Theory)</strong>을 체험합니다. 텍스트 단어 6개와 직관적 시각 아이콘 6개의 회상률 차이를 직접 측정합니다.
+            </p>
+            <div class="bg-[#FFFDF9] border-2 border-[#2D3436]/15 rounded-xl p-3 text-xs space-y-1 mb-5">
+              <div class="font-bold text-[#2D3436]">📋 실험 절차</div>
+              <div class="text-[#636E72]">1단계: 텍스트 단어 6개 5초 암기 후 선택 회상</div>
+              <div class="text-[#636E72]">2단계: 시각 아이콘 6개 5초 암기 후 선택 회상</div>
+              <div class="text-[#636E72]">3단계: 그림 우위 효과(Picture Superiority Effect) 검증</div>
+            </div>
+          </div>
+          <button type="button" onclick="window.startExperiment('modality')"
+            class="btn-3d bg-[#58D6A3] w-full py-3.5 rounded-2xl font-game text-lg">
+            실험 02 시작하기 🧪
+          </button>
+        </div>
+
+        <!-- 실험 03: 초두·신근 효과 -->
+        <div class="card-3d p-6 bg-white flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="bg-[#FFE8E0] border-2 border-[#2D3436] px-3 py-1 rounded-xl text-xs font-extrabold">실험 03 · 계열 위치 효과</span>
+              <span class="text-2xl">📈</span>
+            </div>
+            <h3 class="font-game text-2xl mb-2">초두·신근 효과 실험</h3>
+            <p class="text-sm text-[#636E72] leading-relaxed mb-4">
+              단어 12개를 순서대로 본 뒤 회상하면 <strong>맨 처음(초두 효과)</strong>과 <strong>맨 끝(신근 효과)</strong>만 잘 기억나는 U자형 곡선을 직접 확인할 수 있습니다!
+            </p>
+            <div class="bg-[#FFFDF9] border-2 border-[#2D3436]/15 rounded-xl p-3 text-xs space-y-1 mb-5">
+              <div class="font-bold text-[#2D3436]">📋 실험 절차</div>
+              <div class="text-[#636E72]">1단계: 단어 12개를 1개씩 순서대로 확인</div>
+              <div class="text-[#636E72]">2단계: 기억나는 단어 선택 회상</div>
+              <div class="text-[#636E72]">3단계: 처음 / 중간 / 끝 회상률 비교 그래프 확인</div>
+            </div>
+          </div>
+          <button type="button" onclick="window.startExperiment('serial')"
+            class="btn-3d bg-[#FF8C69] w-full py-3.5 rounded-2xl font-game text-lg">
+            실험 03 시작하기 🧪
+          </button>
+        </div>
+      </div>
+
+      <!-- 실험 진행 패널 -->
+      <div id="lab-workspace" class="hidden card-3d p-6 bg-white max-w-2xl mx-auto">
+        <!-- JS 동적 렌더링 -->
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 학습 리포트 (통계 & 배지) ==================== -->
+    <section id="section-stats" class="hidden anim-pop space-y-6">
+      <!-- 상단 요약 KPI 4개 -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="card-3d p-4 bg-[#E3F9F1] text-center">
+          <div class="text-xs font-extrabold text-[#2D3436]/75">누적 경험치</div>
+          <div class="font-game text-2xl sm:text-3xl mt-1" id="stat-total-xp">165 XP</div>
+        </div>
+        <div class="card-3d p-4 bg-[#FFF6D6] text-center">
+          <div class="text-xs font-extrabold text-[#2D3436]/75">평균 정답률</div>
+          <div class="font-game text-2xl sm:text-3xl mt-1" id="stat-avg-acc">82%</div>
+        </div>
+        <div class="card-3d p-4 bg-[#E0F2FE] text-center">
+          <div class="text-xs font-extrabold text-[#2D3436]/75">수능 영단어 마스터</div>
+          <div class="font-game text-2xl sm:text-3xl mt-1" id="stat-vocab-count">0 / 60</div>
+        </div>
+        <div class="card-3d p-4 bg-[#EFE8FF] text-center">
+          <div class="text-xs font-extrabold text-[#2D3436]/75">획득 연구 배지</div>
+          <div class="font-game text-2xl sm:text-3xl mt-1" id="stat-badge-count">2 / 6</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- 영역별 기억력 SVG 레이더 & 막대 차트 -->
+        <div class="lg:col-span-6 card-3d p-5 sm:p-6 bg-white">
+          <h2 class="font-game text-xl mb-4 flex items-center gap-2"><span>🧠</span> 영역별 두뇌 능력치 분석</h2>
+          <div class="flex flex-col sm:flex-row items-center gap-4 mb-4">
+            <!-- 순수 SVG 오각형 레이더 차트 -->
+            <div id="radar-svg-box" class="w-44 h-44 flex-shrink-0"></div>
+            <div id="ability-bars-box" class="flex-1 w-full space-y-2.5"></div>
+          </div>
+          <div class="p-3 bg-[#FFFDF9] border-2 border-[#2D3436]/15 rounded-2xl text-xs font-semibold text-[#2D3436]">
+            💡 <strong>말랑박사 분석:</strong> <span id="stat-comment">작업 기억력과 수능 영단어 어휘 네트워크가 고르게 성장하고 있습니다!</span>
+          </div>
+        </div>
+
+        <!-- 과학 실험 비교 & 난이도별 기록 -->
+        <div class="lg:col-span-6 card-3d p-5 sm:p-6 bg-white flex flex-col justify-between space-y-4">
+          <h2 class="font-game text-xl flex items-center gap-2"><span>📈</span> 과학 실험 결과 & 난이도 기록</h2>
+          <div id="exp-results-box" class="space-y-3.5"></div>
+          <div class="text-right">
+            <button type="button" onclick="window.openResetConfirm()" class="text-xs font-bold text-[#636E72] hover:text-[#D63031] underline">
+              학습 및 실험 데이터 초기화
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 배지 6종 컬렉션 -->
+      <div class="card-3d p-5 sm:p-6 bg-white">
+        <h2 class="font-game text-xl sm:text-2xl mb-4 flex items-center gap-2"><span>🏅</span> 연구원 업적 배지 컬렉션</h2>
+        <div id="badges-collection-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 하단 제작자 정보 푸터 -->
+  <footer class="max-w-5xl w-full mx-auto px-3 sm:px-6 pb-8 text-center">
+    <div class="inline-flex items-center gap-2 bg-[#FFFDF9]/90 border-2 border-[#8A6A4B]/30 rounded-full px-4 py-1.5 text-xs font-extrabold text-[#593A22] shadow-sm">
+      <span>🧠 MEMORY LAB</span>
+      <span class="text-[#8A6A4B]/50">|</span>
+      <span>20302 강희현 · 20321 정유림</span>
+    </div>
+  </footer>
+
+  <!-- 전역 모달 (게임 설정 / 결과 / 안내) -->
+  <div id="app-modal" class="hidden fixed inset-0 z-50 bg-[#2D3436]/55 backdrop-blur-xs flex items-center justify-center p-4">
+    <div id="app-modal-content" class="card-3d bg-white max-w-2xl w-full p-5 sm:p-7 anim-pop max-h-[90vh] overflow-y-auto">
+      <!-- 동적 모달 주입 -->
+    </div>
+  </div>
+
+  <!-- 토스트 알림 컨테이너 -->
+  <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    /***************************************************************************
+     * 0. 전역 안전 유틸리티 & Web Audio API 효과음 엔진
+     ***************************************************************************/
+    const SoundFX = {
+      ctx: null,
+      enabled: true,
+      init() {
+        try {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) this.ctx = new AudioCtx();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+        } catch (e) {}
+      },
+      tone(freq, type = 'triangle', dur = 0.14, vol = 0.16, delay = 0) {
+        if (!this.enabled) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const t = this.ctx.currentTime + delay;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.001, t);
+          gain.gain.exponentialRampToValueAtTime(vol, t + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(t);
+          osc.stop(t + dur + 0.02);
+        } catch (e) {}
+      },
+      click() { this.tone(540, 'triangle', 0.07, 0.14); },
+      pad(i) {
+        const notes = [261.6, 293.7, 329.6, 392.0, 440.0, 523.3, 587.3, 659.3, 784.0];
+        this.tone(notes[i % notes.length], 'sine', 0.2, 0.2);
+      },
+      correct() {
+        this.tone(523.25, 'triangle', 0.11, 0.18, 0);
+        this.tone(659.25, 'triangle', 0.11, 0.18, 0.08);
+        this.tone(783.99, 'triangle', 0.2, 0.2, 0.16);
+      },
+      wrong() {
+        this.tone(210, 'sawtooth', 0.16, 0.14, 0);
+        this.tone(165, 'sawtooth', 0.22, 0.14, 0.12);
+      },
+      fanfare() {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => this.tone(f, 'triangle', 0.2, 0.2, idx * 0.09));
+      }
+    };
+
+    window.toggleSound = function () {
+      SoundFX.enabled = !SoundFX.enabled;
+      const btn = document.getElementById('btn-sound');
+      if (btn) btn.innerHTML = SoundFX.enabled ? '<span>⚙️</span><span>설정</span>' : '<span>🔇</span><span>음소거</span>';
+      if (SoundFX.enabled) SoundFX.click();
+      showToast(SoundFX.enabled ? '효과음이 켜졌습니다 🎵' : '효과음이 음소거되었습니다 🔇');
+    };
+
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      if (!box) return;
+      const el = document.createElement('div');
+      el.className = 'bg-[#2D3436] text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-2xl shadow-lg border-2 border-[#FFD147] anim-pop';
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s';
+        setTimeout(() => el.remove(), 260);
+      }, 2200);
+    }
+
+    function openModal(html) {
+      const modal = document.getElementById('app-modal');
+      const content = document.getElementById('app-modal-content');
+      if (!modal || !content) return;
+      content.innerHTML = html;
+      modal.classList.remove('hidden');
+    }
+
+    window.closeModal = function () {
+      const modal = document.getElementById('app-modal');
+      if (modal) modal.classList.add('hidden');
+    };
+
+    /***************************************************************************
+     * 1. 앱 상태 & 데이터뱅크 (수능 영단어 60개 + 인지과학 개념 12개)
+     ***************************************************************************/
+    const STORAGE_KEY = 'memory_lab_v3_stable';
+
+    const DIFF_CONFIG = {
+      easy: { key: 'easy', name: '쉬움', mult: 1.0, bg: 'bg-[#E3F9F1]', desc: '여유로운 시간과 기본 라운드로 감각을 익힙니다. (XP 1.0x)' },
+      normal: { key: 'normal', name: '보통', mult: 1.3, bg: 'bg-[#FFF6D6]', desc: '표준 라운드와 적절한 제한 시간으로 두뇌를 단련합니다. (XP 1.3x)' },
+      hard: { key: 'hard', name: '어려움', mult: 1.7, bg: 'bg-[#FFE8E0]', desc: '최대 라운드, 빠른 템포, 심화 문제에 도전합니다! (XP 1.7x)' }
+    };
+
+    const SEMANTIC_ITEMS = [
+      { term: '해마 (Hippocampus)', pair: '단기 기억을 장기 기억으로 전환하는 뇌 부위', cat: '뇌과학' },
+      { term: '청킹 (Chunking)', pair: '정보를 의미 있는 덩어리로 묶어 기억 용량을 늘리는 기법', cat: '인지심리' },
+      { term: '에빙하우스 망각곡선', pair: '시간 경과에 따른 기억 감소와 반복 복습 효과를 나타낸 곡선', cat: '학습과학' },
+      { term: '시냅스 가소성', pair: '반복 학습 시 신경세포 간 연결 강도가 강화되는 현상', cat: '뇌과학' },
+      { term: '이중 부호화 이론', pair: '언어 정보와 시각 이미지를 함께 처리할 때 기억력이 높아지는 원리', cat: '인지심리' },
+      { term: '초두 효과 (Primacy)', pair: '목록의 가장 처음에 제시된 항목을 더 잘 기억하는 현상', cat: '기억현상' },
+      { term: '인출 연습 (Retrieval)', pair: '단순 재독보다 스스로 떠올려 테스트할 때 기억이 오래 남는 원리', cat: '학습전략' },
+      { term: '맥락 의존 기억', pair: '학습할 때와 동일한 환경이나 단서에서 기억이 잘 떠오르는 현상', cat: '기억현상' },
+      { term: '메타인지 (Metacognition)', pair: '자신이 무엇을 알고 모르는지 객관적으로 파악하고 조절하는 능력', cat: '학습전략' },
+      { term: '간격 효과 (Spacing)', pair: '한 번에 몰아 공부하기보다 시간 간격을 두고 분산 학습할 때 유리한 현상', cat: '학습과학' },
+      { term: '전두엽 (Frontal Lobe)', pair: '작업 기억, 계획 수립, 주의 집중 등 고차원적 사고를 담당하는 영역', cat: '뇌과학' },
+      { term: '일화 기억 (Episodic)', pair: '개인이 직접 경험한 특정 시간과 장소의 사건에 대한 장기 기억', cat: '기억체계' }
+    ];
+
+    const VOCAB_ITEMS = [
+      { word: 'accommodate', pos: '동사', meaning: '수용하다, 편의를 도모하다', book: 'wordmaster', hint: '방(room)에 손님을 편하게 모셔 수용하는 이미지', context: 'The new auditorium can (   ) over 1,000 students.' },
+      { word: 'ambivalent', pos: '형용사', meaning: '양면적인, 상반된 감정을 가진', book: 'wordmaster', hint: 'ambi(양쪽) + valent(가치) → 두 감정이 공존하는 상태', context: 'Many teens feel (   ) about graduating from high school.' },
+      { word: 'coherent', pos: '형용사', meaning: '일관성 있는, 논리 정연한', book: 'wordmaster', hint: 'co(함께) + her(달라붙다) → 앞뒤가 논리적으로 연결됨', context: 'She presented a clear and (   ) argument in her essay.' },
+      { word: 'deteriorate', pos: '동사', meaning: '악화되다, 저하되다', book: 'wordmaster', hint: 'de(아래로) + terior(더 나쁜) → 상태가 점점 나빠짐', context: 'Air quality began to (   ) rapidly during the dry season.' },
+      { word: 'eloquent', pos: '형용사', meaning: '유창한, 설득력 있는', book: 'wordmaster', hint: 'e(밖으로) + loqu(말하다) → 말을 막힘없이 유창하게 함', context: 'The speaker delivered an (   ) speech on climate action.' },
+      { word: 'fluctuate', pos: '동사', meaning: '변동하다, 오르내리다', book: 'wordmaster', hint: 'fluct(물결) → 파도처럼 수치가 오르내리는 모습', context: 'Temperatures in spring tend to (   ) wildly.' },
+      { word: 'hamper', pos: '동사', meaning: '방해하다, 저해하다', book: 'wordmaster', hint: '무거운 바구니(hamper)를 들고 걸어 이동이 방해받음', context: 'Heavy fog may (   ) rescue operations in the mountains.' },
+      { word: 'imminent', pos: '형용사', meaning: '임박한, 곧 닥칠', book: 'wordmaster', hint: 'im(위에) + min(돌출되다) → 머리 위까지 바짝 다가옴', context: 'Dark clouds warned that a storm was (   ).' },
+      { word: 'juxtapose', pos: '동사', meaning: '나란히 놓다, 병치하다', book: 'wordmaster', hint: 'juxta(옆에) + pose(놓다) → 대조를 위해 나란히 배치함', context: 'The exhibition will (   ) modern art with classical sculptures.' },
+      { word: 'meticulous', pos: '형용사', meaning: '꼼꼼한, 세심한', book: 'wordmaster', hint: '작은 실수 하나도 두려워하며 세밀하게 살피는 태도', context: 'Scientific research requires (   ) attention to detail.' },
+      { word: 'obsolete', pos: '형용사', meaning: '구식의, 더 이상 쓰이지 않는', book: 'wordmaster', hint: '유행이 지나 시대에 뒤떨어진 구식 기기', context: 'Smartphones have made many older devices (   ).' },
+      { word: 'plausible', pos: '형용사', meaning: '그럴듯한, 타당한', book: 'wordmaster', hint: '박수(applause)를 받을 만큼 이치에 맞고 그럴듯함', context: 'His explanation sounded (   ), though we needed proof.' },
+      { word: 'resilient', pos: '형용사', meaning: '회복력이 있는, 탄력 있는', book: 'wordmaster', hint: 're(다시) + sil(튀어 오르다) → 충격 후 다시 튀어 오름', context: 'Children are often remarkably (   ) in adapting to change.' },
+      { word: 'scrutinize', pos: '동사', meaning: '면밀히 조사하다, 세밀히 살피다', book: 'wordmaster', hint: '돋보기를 대고 흠이 없는지 샅샅이 살피는 모습', context: 'Auditors will (   ) every financial record carefully.' },
+      { word: 'trivial', pos: '형용사', meaning: '사소한, 하찮은', book: 'wordmaster', hint: 'tri(세) + via(길) → 세 갈래 길에서 나누는 흔한 잡담', context: 'Do not waste energy arguing over (   ) matters.' },
+      { word: 'ubiquitous', pos: '형용사', meaning: '어디에나 있는, 도처에 존재하는', book: 'wordmaster', hint: '유비쿼터스 환경 = 언제 어디서나 접속 가능한 상태', context: 'Wireless networks have become (   ) in modern cities.' },
+      { word: 'versatile', pos: '형용사', meaning: '다재다능한, 다용도의', book: 'wordmaster', hint: '여러 방향으로 회전(vert)하며 다양한 역할을 해냄', context: 'Potatoes are an extremely (   ) ingredient in cooking.' },
+      { word: 'vulnerable', pos: '형용사', meaning: '취약한, 상처 입기 쉬운', book: 'wordmaster', hint: 'vulner(상처) + able → 외부 공격에 상처받기 쉬운 상태', context: 'Coastal cities are particularly (   ) to rising sea levels.' },
+      { word: 'alleviate', pos: '동사', meaning: '완화하다, 경감하다', book: 'wordmaster', hint: 'al(쪽으로) + levi(가볍게) → 고통이나 부담을 가볍게 덜어줌', context: 'Regular exercise can help (   ) academic stress.' },
+      { word: 'benevolent', pos: '형용사', meaning: '자애로운, 자선적인', book: 'wordmaster', hint: 'bene(좋은) + vol(의지) → 남에게 좋은 일을 하려는 마음', context: 'A (   ) donor funded scholarships for local students.' },
+      { word: 'compensate', pos: '동사', meaning: '보상하다, 보완하다', book: 'wordmaster', hint: '손실이나 부족한 부분을 균형 맞게 채워 보상함', context: 'The company agreed to (   ) workers for overtime hours.' },
+      { word: 'discern', pos: '동사', meaning: '식별하다, 분별하다', book: 'wordmaster', hint: 'dis(분리) + cern(체로 거르다) → 섞인 것에서 진짜를 가려냄', context: 'It is important to (   ) reliable facts from rumors.' },
+      { word: 'empirical', pos: '형용사', meaning: '경험적인, 실증적인', book: 'wordmaster', hint: '추측이 아니라 실제 실험과 관찰 경험에 근거한 데이터', context: 'The hypothesis must be supported by (   ) evidence.' },
+      { word: 'foster', pos: '동사', meaning: '조성하다, 육성하다', book: 'wordmaster', hint: '어린 싹이나 창의적 분위기를 정성껏 기르고 키움', context: 'Group discussions help (   ) critical thinking skills.' },
+      { word: 'hierarchy', pos: '명사', meaning: '계층, 위계질서', book: 'wordmaster', hint: '피라미드처럼 상하 단계가 나뉜 조직 위계 구조', context: 'Maslow proposed a well-known (   ) of human needs.' },
+      { word: 'inherent', pos: '형용사', meaning: '내재된, 고유한', book: 'wordmaster', hint: 'in(안에) + her(붙어 있다) → 태어날 때부터 속에 붙어 있는 성질', context: 'Every new technology carries certain (   ) risks.' },
+      { word: 'legitimate', pos: '형용사', meaning: '정당한, 합법적인', book: 'wordmaster', hint: 'leg(법) → 법과 원칙에 어긋남 없이 정당한', context: 'Citizens have a (   ) right to access public information.' },
+      { word: 'negligible', pos: '형용사', meaning: '무시해도 될 정도의, 아주 적은', book: 'wordmaster', hint: 'neglect(무시하다) + able → 무시해도 될 만큼 미미한 양', context: 'The difference in weight between the two samples is (   ).' },
+      { word: 'pervasive', pos: '형용사', meaning: '만연하는, 널리 퍼진', book: 'wordmaster', hint: 'per(통과하여) + vas(가다) → 구석구석 스며들어 널리 퍼진', context: 'Social media has a (   ) influence on youth culture.' },
+      { word: 'tangible', pos: '형용사', meaning: '유형의, 만질 수 있는, 명확한', book: 'wordmaster', hint: 'tang(만지다) → 손으로 직접 만질 수 있을 만큼 실체가 있는', context: 'The project produced (   ) improvements in energy efficiency.' },
+      { word: 'exacerbate', pos: '동사', meaning: '(문제·병 등을) 악화시키다', book: 'eohwikkeut', hint: 'ex(완전히) + acerb(날카로운) → 상황을 더 날카롭게 악화시킴', context: 'Deforestation will only (   ) global warming.' },
+      { word: 'idiosyncrasy', pos: '명사', meaning: '특이성, 개인만의 독특한 버릇', book: 'eohwikkeut', hint: 'idio(자신만의) + syn(함께) → 남과 다른 나만의 고유한 습관', context: 'Every writer has a stylistic (   ) that makes them unique.' },
+      { word: 'magnanimous', pos: '형용사', meaning: '도량이 넓은, 관대한', book: 'eohwikkeut', hint: 'magn(큰) + anim(마음) → 마음이 넓고 관대한 태도', context: 'She was (   ) enough to forgive her rival after the match.' },
+      { word: 'nonchalant', pos: '형용사', meaning: '무심한, 태연자약한', book: 'eohwikkeut', hint: 'non(아닌) + chal(열기) → 열기 없이 차분하고 태연한 모습', context: 'He tried to appear (   ) despite his nervousness before the exam.' },
+      { word: 'ostensible', pos: '형용사', meaning: '표면상의, 겉으로 드러난', book: 'eohwikkeut', hint: '겉으로 내세운 표면적 이유(실제 속내는 다를 수 있음)', context: 'The (   ) purpose of the trip was business, though he went sightseeing.' },
+      { word: 'paradigm', pos: '명사', meaning: '패러다임, 인식의 틀, 전형', book: 'eohwikkeut', hint: '한 시대의 사고방식을 지배하는 거대한 이론적 틀', context: 'Artificial intelligence is creating a new (   ) in education.' },
+      { word: 'quintessential', pos: '형용사', meaning: '전형적인, 가장 본질적인', book: 'eohwikkeut', hint: '네 원소 위에 존재하는 다섯 번째 순수 본질(제5원소)', context: 'Kimchi is considered the (   ) Korean fermented dish.' },
+      { word: 'recalcitrant', pos: '형용사', meaning: '완강히 저항하는, 다루기 힘든', book: 'eohwikkeut', hint: '뒷발질(calc)하며 지시에 순순히 따르지 않고 버티는 모습', context: 'The committee struggled to persuade the (   ) member.' },
+      { word: 'surreptitious', pos: '형용사', meaning: '은밀한, 비밀리에 하는', book: 'eohwikkeut', hint: '남몰래 슬쩍(surrept) 행하는 은밀한 행동', context: 'He took a (   ) glance at his watch during the lecture.' },
+      { word: 'tenacious', pos: '형용사', meaning: '집념이 강한, 완강한, 끈질긴', book: 'eohwikkeut', hint: 'ten(꽉 잡다) → 목표를 한 번 잡으면 끝까지 놓지 않는 집념', context: 'Her (   ) determination helped her solve the complex theorem.' },
+      { word: 'unassuming', pos: '형용사', meaning: '겸손한, 잘난 체하지 않는', book: 'eohwikkeut', hint: 'un(아닌) + assuming(뽐내는) → 겉치레 없이 소박하고 겸손한', context: 'Despite winning a Nobel Prize, the professor remained (   ).' },
+      { word: 'vindicate', pos: '동사', meaning: '정당성을 입증하다, 혐의를 벗기다', book: 'eohwikkeut', hint: '결백이나 주장이 옳았음을 증거로 당당히 입증해 냄', context: 'New experimental data helped (   ) the researcher’s theory.' },
+      { word: 'whimsical', pos: '형용사', meaning: '기발한, 엉뚱한, 변덕스러운', book: 'eohwikkeut', hint: '동화 속 상상처럼 기발하고 예측 불허한 매력', context: 'The architect is famous for his (   ), fairytale-like buildings.' },
+      { word: 'zealot', pos: '명사', meaning: '열광자, 광신도', book: 'eohwikkeut', hint: 'zeal(열정)이 지나쳐 극단적으로 몰입하는 사람', context: 'He was a fitness (   ) who never missed a morning workout.' },
+      { word: 'anomaly', pos: '명사', meaning: '변칙, 이례적인 것, 이상 현상', book: 'eohwikkeut', hint: 'a(아닌) + nomal(규칙) → 정상 궤도를 벗어난 특이 현상', context: 'Astronomers noticed an unexpected (   ) in the planet’s orbit.' },
+      { word: 'capricious', pos: '형용사', meaning: '변덕스러운, 예측하기 어려운', book: 'eohwikkeut', hint: '염소(capri)처럼 어디로 튈지 모르게 변덕스러운', context: 'Mountain weather is notoriously (   ), changing within minutes.' },
+      { word: 'deleterious', pos: '형용사', meaning: '해로운, 유해한', book: 'eohwikkeut', hint: 'delete(지우다/파괴하다) → 건강이나 환경을 해치는 유해한 성질', context: 'Lack of sleep has a (   ) effect on memory consolidation.' },
+      { word: 'ephemeral', pos: '형용사', meaning: '단명하는, 덧없는, 일시적인', book: 'eohwikkeut', hint: '하루살이(ephemera)처럼 짧은 시간만 머물다 사라지는', context: 'Cherry blossoms are admired for their (   ) beauty.' },
+      { word: 'fastidious', pos: '형용사', meaning: '까다로운, 세심하게 신경 쓰는', book: 'eohwikkeut', hint: '작은 티끌이나 불완전함도 용납하지 않는 꼼꼼하고 까다로운 성격', context: 'She is (   ) about organizing her laboratory notes.' },
+      { word: 'gregarious', pos: '형용사', meaning: '사교적인, 무리를 지어 사는', book: 'eohwikkeut', hint: 'greg(무리) → 사람들과 어울리기를 좋아하는 사교적 성격', context: 'Dolphins are highly (   ) animals that live in social pods.' },
+      { word: 'hegemony', pos: '명사', meaning: '패권, 주도권', book: 'eohwikkeut', hint: '국제 질서나 산업 분야에서 압도적인 주도권을 쥔 상태', context: 'Nations competed fiercely for technological (   ).' },
+      { word: 'immutable', pos: '형용사', meaning: '불변의, 변경할 수 없는', book: 'eohwikkeut', hint: 'im(아닌) + mut(변하다) → 시간이 흘러도 변하지 않는 법칙', context: 'The laws of thermodynamics are considered (   ).' },
+      { word: 'laconic', pos: '형용사', meaning: '간결한, 말수가 적은', book: 'eohwikkeut', hint: '스파르타(라코니아)인처럼 군더더기 없이 짧고 간결한 말투', context: 'His (   ) reply of "Agreed" ended the long debate.' },
+      { word: 'mitigate', pos: '동사', meaning: '완화하다, 누그러뜨리다', book: 'eohwikkeut', hint: 'mit(부드러운) → 피해나 충격을 부드럽게 줄여 완화하다', context: 'Planting urban trees helps (   ) the heat island effect.' },
+      { word: 'ostentatious', pos: '형용사', meaning: '과시하는, 허세를 부리는', book: 'eohwikkeut', hint: '남들의 시선을 끌려고 화려하게 뽐내며 과시하는 태도', context: 'They preferred a simple lifestyle over (   ) displays of wealth.' },
+      { word: 'pragmatic', pos: '형용사', meaning: '실용적인, 실리적인', book: 'eohwikkeut', hint: '이론보다 실제 현실에서 효과가 있는 실용적 해결책을 중시함', context: 'We need a (   ) approach to solve traffic congestion.' },
+      { word: 'redundant', pos: '형용사', meaning: '불필요한, 여분의, 중복되는', book: 'eohwikkeut', hint: '파도가 넘치듯 똑같은 내용이 불필요하게 중복된 상태', context: 'Editing removed (   ) phrases to make the report concise.' },
+      { word: 'sycophant', pos: '명사', meaning: '아첨꾼, 비위를 맞추는 사람', book: 'eohwikkeut', hint: '권력자 옆에서 듣기 좋은 말만 늘어놓는 아첨꾼', context: 'A wise leader listens to honest critics rather than (   )s.' },
+      { word: 'taciturn', pos: '형용사', meaning: '과묵한, 말수가 적은', book: 'eohwikkeut', hint: 'tacit(침묵하는) → 평소 입을 굳게 다물고 과묵한 성품', context: 'Though (   ) in public, he expressed deep emotion in his letters.' },
+      { word: 'ubiquity', pos: '명사', meaning: '편재, 어디에나 있음', book: 'eohwikkeut', hint: 'ubiquitous의 명사형 → 도처에 널리 존재함', context: 'The (   ) of smartphones has transformed daily communication.' }
+    ];
+
+    const BADGES_META = [
+      { id: 'first_play', icon: '🌱', name: '첫 시냅스 연결', desc: 'MEMORY LAB 첫 트레이닝 완료' },
+      { id: 'combo_4', icon: '🔥', name: '집중의 불꽃', desc: '연속 4콤보 이상 달성' },
+      { id: 'seq_7', icon: '🎹', name: '패턴 마스터', desc: '시퀀스 랩 7라운드 이상 돌파' },
+      { id: 'vocab_15', icon: '🔤', name: '수능 1등급 어휘왕', desc: '수능 영단어 15개 이상 마스터' },
+      { id: 'lab_pro', icon: '🔬', name: '인지과학 탐구가', desc: '기억력 과학 실험 완료' },
+      { id: 'hard_clear', icon: '👑', name: '한계 돌파 연구원', desc: '어려움(Hard) 난이도 완주' }
+    ];
+
+    const SHOP_ITEMS = [
+      { id: 'leaf_pot', icon: '🪴', name: '몬스테라 화분', cost: 4, slot: '좌측 창가', category: 'furniture', desc: '공기를 맑게 해주는 싱그러운 초록 화분' },
+      { id: 'golden_flask', icon: '🧪', name: '보글보글 실험 세트', cost: 8, slot: '연구 책상', category: 'furniture', desc: '민트·딸기 시약이 보글거리는 알록달록 플라스크' },
+      { id: 'mini_scope', icon: '🔭', name: '별빛 천체 망원경', cost: 12, slot: '우측 창가', category: 'furniture', desc: '반짝이는 아이디어의 별을 관측하는 망원경' },
+      { id: 'star_lamp', icon: '🪔', name: '달빛 무드 스탠드', cost: 16, slot: '천장 조명', category: 'furniture', desc: '연구실을 포근하게 비추는 별 모양 펜던트 조명' },
+      { id: 'rainbow_brain', icon: '👑', name: '수석 연구원 왕관', cost: 22, slot: '말랑박사 착용', category: 'furniture', desc: '홈 화면 말랑박사 머리에 직접 씌워지는 황금 왕관!' },
+      { id: 'outfit_grad', icon: '🎓', name: '기본 학사모', cost: 0, slot: '하얀구름 조수', category: 'outfit', desc: '말랑 조수의 정석 학사모 & 지시봉!' },
+      { id: 'outfit_santa', icon: '🎅', name: '산타 모자 코스튬', cost: 6, slot: '하얀구름 조수', category: 'outfit', desc: '포근한 빨간 산타 모자와 장갑 포인트!' },
+      { id: 'outfit_cat', icon: '🐱', name: '고양이 귀·꼬리', cost: 8, slot: '하얀구름 조수', category: 'outfit', desc: '쫑긋한 고양이 귀와 꼬리, 분홍 볼터치!' },
+      { id: 'outfit_garden', icon: '🌱', name: '새싹·꽃밭 장식', cost: 10, slot: '하얀구름 조수', category: 'outfit', desc: '머리 위 새싹과 알록달록 꽃이 피어나는 코스튬!' },
+      { id: 'char_kkatnip', icon: '🌿', name: '깻잎이 캐릭터', cost: 6, slot: '방 캐릭터', category: 'character', desc: '폭신한 구름·깻잎 느낌의 귀여운 친구 캐릭터' },
+      { id: 'char_willis', icon: '🟩', name: '위리스톤 캐릭터', cost: 7, slot: '방 캐릭터', category: 'character', desc: '연두빛 말랑 스톤 느낌의 뚝심 캐릭터' },
+      { id: 'char_stone', icon: '🪨', name: '그냥 돌 캐릭터', cost: 4, slot: '방 캐릭터', category: 'character', desc: '무심한 듯 귀여운 그냥 돌 캐릭터' },
+      { id: 'char_ricecake', icon: '🍡', name: '찰떡이 캐릭터', cost: 6, slot: '방 캐릭터', category: 'character', desc: '한 입 쏙 쫄깃한 민트 찰떡이 캐릭터' },
+      { id: 'char_cat', icon: '🐱', name: '고양이 캐릭터', cost: 8, slot: '방 캐릭터', category: 'character', desc: '꼬리를 살랑이는 폭신한 하얀 고양이' },
+      { id: 'char_braincat', icon: '🐈', name: '뇌냥이 캐릭터', cost: 10, slot: '방 캐릭터', category: 'character', desc: '말랑 핑크빛 뇌냥이 연구원!' },
+      { id: 'char_dog', icon: '🐶', name: '개 캐릭터', cost: 8, slot: '방 캐릭터', category: 'character', desc: '귀가 쫑긋한 댕댕이 연구 도우미' },
+      { id: 'char_choco', icon: '🍫', name: '초콜릿 캐릭터', cost: 5, slot: '방 캐릭터', category: 'character', desc: '진한 다크 초콜릿 볼 캐릭터' },
+      { id: 'char_whitechoco', icon: '🤍', name: '화이트 초콜릿', cost: 6, slot: '방 캐릭터', category: 'character', desc: '윗면 소용돌이 포인트가 있는 화이트 초콜릿' },
+      { id: 'char_berrychoco', icon: '🍓', name: '뇌딸기 초콜릿', cost: 7, slot: '방 캐릭터', category: 'character', desc: '상큼 발랄 핑크 딸기 초콜릿 캐릭터' }
+    ];
+
+    const ROOM_THEMES = [
+      { id: 'mint', name: '포근 민트 숲', wallTop: '#E2F5E9', wallStripe: '#D2ECD9', floorTop: '#E6C79C', floorLine: '#C9A372', windowSky: '#BCE6FF' },
+      { id: 'cream', name: '따뜻한 바닐라', wallTop: '#FFF6E5', wallStripe: '#F7E7C8', floorTop: '#DFB684', floorLine: '#BD905B', windowSky: '#FFE2B8' },
+      { id: 'night', name: '별빛 심야 연구실', wallTop: '#2E3A59', wallStripe: '#25304B', floorTop: '#A9825A', floorLine: '#876340', windowSky: '#1B233A' }
+    ];
+
+    const DEFAULT_STATE = {
+      level: 1,
+      xp: 65,
+      totalXp: 165,
+      stars: 12,
+      streak: 3,
+      lastActiveAt: Date.now(),
+      neglectSimulated: false,
+      guideOutfit: 'outfit_grad',
+      difficulty: 'normal',
+      vocabBook: 'all',
+      ownedItems: ['leaf_pot', 'outfit_grad', 'char_kkatnip', 'char_cat'],
+      placedItems: ['leaf_pot', 'char_kkatnip', 'char_cat'],
+      roomTheme: 'mint',
+      abilities: {
+        working: 75,
+        spatial: 80,
+        semantic: 72,
+        vocab: 68,
+        focus: 76
+      },
+      totalCorrect: 18,
+      totalAttempts: 22,
+      diffStats: {
+        easy: { plays: 2, best: 650 },
+        normal: { plays: 1, best: 820 },
+        hard: { plays: 0, best: 0 }
+      },
+      semanticWrong: [
+        SEMANTIC_ITEMS[0],
+        SEMANTIC_ITEMS[1]
+      ],
+      vocabMastered: [],
+      vocabWrong: [
+        VOCAB_ITEMS[0],
+        VOCAB_ITEMS[1],
+        VOCAB_ITEMS[30]
+      ],
+      experiments: {
+        chunking: { unchunked: 58, chunked: 92 },
+        modality: { text: 67, visual: 88 },
+        serial: { start: 85, mid: 40, end: 80 }
+      },
+      missions: [
+        { id: 'm1', title: '두뇌 트레이닝 2회 완주하기', cur: 1, target: 2, stars: 3, xp: 40, done: false },
+        { id: 'm2', title: '수능 영단어 마스터 랩 1회 완료', cur: 0, target: 1, stars: 4, xp: 50, done: false },
+        { id: 'm3', title: '과학 실험 또는 오답 복습 1회', cur: 0, target: 1, stars: 5, xp: 60, done: false }
+      ],
+      badges: ['first_play', 'combo_4']
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const parsed = JSON.parse(raw);
+        return {
+          ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
+          ...parsed,
+          abilities: { ...DEFAULT_STATE.abilities, ...(parsed.abilities || {}) },
+          diffStats: { ...DEFAULT_STATE.diffStats, ...(parsed.diffStats || {}) },
+          experiments: { ...DEFAULT_STATE.experiments, ...(parsed.experiments || {}) }
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+      renderAllUI();
+    }
+
+    function grantRewards(xpGain, starGain) {
+      state.xp += xpGain;
+      state.totalXp += xpGain;
+      state.stars += starGain;
+      let req = state.level * 100;
+      while (state.xp >= req) {
+        state.xp -= req;
+        state.level += 1;
+        req = state.level * 100;
+        showToast(`🎉 레벨 업! Lv.${state.level} 연구원이 되었습니다!`);
+      }
+      saveState();
+    }
+
+    function progressMission(id, step = 1) {
+      const m = state.missions.find(x => x.id === id);
+      if (!m || m.done) return;
+      m.cur = Math.min(m.target, m.cur + step);
+      if (m.cur >= m.target && !m.done) {
+        m.done = true;
+        state.stars += m.stars;
+        state.xp += m.xp;
+        state.totalXp += m.xp;
+        showToast(`🎯 미션 달성! [${m.title}] 보상 ⭐+${m.stars}, +${m.xp}XP 자동 지급!`);
+      }
+      saveState();
+    }
+
+    function grantBadge(id) {
+      if (!state.badges.includes(id)) {
+        state.badges.push(id);
+        const info = BADGES_META.find(b => b.id === id);
+        if (info) {
+          setTimeout(() => showToast(`🏅 새 배지 획득: [${info.name}]!`), 500);
+        }
+        saveState();
+      }
+    }
+
+    /***************************************************************************
+     * 2. 화면 전환 & UI 렌더링 함수 (전역 window 바인딩)
+     ***************************************************************************/
+    let timers = [];
+    function addTimeout(fn, ms) {
+      const id = setTimeout(fn, ms);
+      timers.push(id);
+      return id;
+    }
+    function addInterval(fn, ms) {
+      const id = setInterval(fn, ms);
+      timers.push(id);
+      return id;
+    }
+    function clearTimers() {
+      timers.forEach(id => { clearTimeout(id); clearInterval(id); });
+      timers = [];
+    }
+
+    window.switchTab = function (tabName) {
+      SoundFX.click();
+      clearTimers();
+
+      ['home', 'game', 'lab', 'stats'].forEach(name => {
+        const sec = document.getElementById(`section-${name}`);
+        if (sec) sec.classList.add('hidden');
+      });
+      const target = document.getElementById(`section-${tabName}`);
+      if (target) target.classList.remove('hidden');
+
+      const nav = document.getElementById('main-tabs');
+      if (nav) {
+        if (tabName === 'game') nav.classList.add('hidden');
+        else nav.classList.remove('hidden');
+      }
+
+      ['home', 'lab', 'stats'].forEach(name => {
+        const btn = document.getElementById(`tab-btn-${name}`);
+        if (!btn) return;
+        if (name === tabName) {
+          btn.classList.remove('bg-white');
+          btn.classList.add('bg-[#FFF6D6]');
+        } else {
+          btn.classList.remove('bg-[#FFF6D6]');
+          btn.classList.add('bg-white');
+        }
+      });
+
+      if (tabName === 'lab') {
+        document.getElementById('lab-cards-grid')?.classList.remove('hidden');
+        document.getElementById('lab-workspace')?.classList.add('hidden');
+      }
+      renderAllUI();
+    };
+
+    const MASCOT_TIPS = [
+      "해마(Hippocampus)는 단기 기억을 장기 기억으로 전환하는 핵심 허브야! 반복 인출이 가장 좋아.",
+      "긴 숫자나 영단어는 어원·의미 단위로 묶는 '청킹(Chunking)' 전략을 쓰면 기억 용량이 2배로 늘어나!",
+      "틀린 문제를 다시 떠올리는 '인출 연습' 순간에 뇌의 시냅스 연결이 가장 강하게 형성된대!",
+      "시각 이미지와 단어를 함께 연결하면 좌뇌와 우뇌가 동시에 활성화되어 기억이 오래 남아!",
+      "난이도를 높여 적절한 인지적 부하를 주면 전두엽의 작업 기억 네트워크가 빠르게 성장해!"
+    ];
+
+    window.pokeMascot = function () {
+      SoundFX.pad(Math.floor(Math.random() * 6));
+      state.lastActiveAt = Date.now();
+      state.neglectSimulated = false;
+      saveState();
+
+      const el = document.getElementById('home-mascot');
+      if (el) {
+        el.classList.remove('anim-happy');
+        void el.offsetWidth;
+        el.classList.add('anim-happy');
+      }
+      const speech = document.getElementById('home-speech');
+      if (speech) {
+        const tip = MASCOT_TIPS[Math.floor(Math.random() * MASCOT_TIPS.length)];
+        speech.textContent = `"${tip}"`;
+      }
+    };
+
+    window.cleanGuideDust = function () {
+      SoundFX.correct();
+      state.lastActiveAt = Date.now();
+      state.neglectSimulated = false;
+      saveState();
+      showToast('🧹 하얀 구름 조수의 먼지를 말끔히 닦아줬어요!');
+    };
+
+    window.toggleNeglectSim = function () {
+      SoundFX.click();
+      state.neglectSimulated = !state.neglectSimulated;
+      saveState();
+      showToast(state.neglectSimulated ? '🪰 방치된 꼬질꼬질 모드를 미리 보고 있어요!' : '✨ 다시 깨끗한 조수로 돌아왔어요!');
+    };
+
+    let currentShopFilter = 'furniture';
+    let previewCharId = 'char_kkatnip';
+
+    window.openLabShop = function (filterKey) {
+      SoundFX.click();
+      if (filterKey === 'character') {
+        window.openCharacterShop();
+        return;
+      }
+      currentShopFilter = filterKey || 'furniture';
+      const owned = state.ownedItems || ['leaf_pot', 'outfit_grad'];
+      const placed = state.placedItems || owned;
+
+      const listItems = SHOP_ITEMS.filter(item => {
+        if (currentShopFilter === 'outfit') return item.category === 'outfit';
+        return item.category === 'furniture';
+      });
+
+      openModal(`
+        <div class="space-y-4">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="inline-flex items-center gap-1 text-xs font-extrabold bg-[#E3F5E4] text-[#3E5C42] border border-[#7DB885] px-3 py-1 rounded-full">🍃 인테리어 샵</span>
+              <button type="button" onclick="window.openCharacterShop()" class="btn-3d bg-[#EFE8FF] text-[#5B21B6] px-3 py-1 rounded-full font-game text-xs">🐾 캐릭터 미리보기 창 →</button>
+            </div>
+            <div class="bg-[#FFFDF5] border-2.5 border-[#8A6A4B] rounded-full px-4 py-1.5 font-game text-base shadow-[0_3px_0_rgba(138,106,75,0.2)]">⭐ ${state.stars}</div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <h3 class="font-game text-2xl sm:text-3xl text-[#593A22]">연구실 가구 구매 & 배치</h3>
+            <div class="flex gap-1.5">
+              <button type="button" onclick="window.openLabShop('furniture')" class="px-3 py-1 rounded-xl text-xs font-extrabold border-2 ${currentShopFilter === 'furniture' ? 'bg-[#FFF6D6] border-[#593A22] text-[#593A22]' : 'bg-white border-[#8A6A4B]/30 text-[#7A6251]'}">가구</button>
+              <button type="button" onclick="window.openLabShop('outfit')" class="px-3 py-1 rounded-xl text-xs font-extrabold border-2 ${currentShopFilter === 'outfit' ? 'bg-[#FFF6D6] border-[#593A22] text-[#593A22]' : 'bg-white border-[#8A6A4B]/30 text-[#7A6251]'}">조수 모자</button>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            ${listItems.map(item => {
+              const has = owned.includes(item.id);
+              const isPlaced = placed.includes(item.id);
+              const isEquippedOutfit = item.category === 'outfit' && (state.guideOutfit || 'outfit_grad') === item.id;
+              return `
+                <div class="flex items-center justify-between gap-3 bg-[#FFFDF8] border-2.5 border-[#8A6A4B]/45 rounded-2xl px-4 py-3 shadow-[0_3px_0_rgba(138,106,75,0.12)]">
+                  <div class="flex items-center gap-3.5 min-w-0">
+                    <div class="w-12 h-12 rounded-xl bg-[#F3F8EE] border border-[#8A6A4B]/25 flex items-center justify-center flex-shrink-0">
+                      ${renderShopItemPreviewSvg(item)}
+                    </div>
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-2 flex-wrap">
+                        <span class="font-game text-lg sm:text-xl text-[#593A22] leading-tight">${item.name}</span>
+                        <span class="text-[11px] font-extrabold bg-[#FFF2CC] text-[#8A6A4B] px-2 py-0.5 rounded-lg">${item.slot}</span>
+                      </div>
+                      <div class="text-xs font-bold text-[#7A6251] mt-0.5 truncate">${item.desc}</div>
+                    </div>
+                  </div>
+                  ${item.category === 'outfit'
+                    ? (has
+                        ? `<button type="button" onclick="window.equipGuideOutfit('${item.id}')"
+                            class="btn-3d ${isEquippedOutfit ? 'bg-[#E3F9F1] text-[#059669]' : 'bg-white text-[#593A22]'} px-4 py-2 rounded-xl font-game text-xs whitespace-nowrap">
+                            ${isEquippedOutfit ? '착용중 ✓' : '씌우기'}
+                          </button>`
+                        : `<button type="button" onclick="window.buyShopItem('${item.id}')" class="btn-3d bg-[#FFD147] px-4 py-2 rounded-xl font-game text-sm whitespace-nowrap">⭐ ${item.cost}</button>`)
+                    : (has
+                        ? `<button type="button" onclick="window.togglePlaceItem('${item.id}')"
+                            class="btn-3d ${isPlaced ? 'bg-[#E3F9F1] text-[#059669]' : 'bg-white text-[#636E72]'} px-4 py-2 rounded-xl font-game text-xs whitespace-nowrap">
+                            ${isPlaced ? '배치중 ✓' : '꺼내기'}
+                          </button>`
+                        : `<button type="button" onclick="window.buyShopItem('${item.id}')" class="btn-3d bg-[#FFD147] px-4 py-2 rounded-xl font-game text-sm whitespace-nowrap">⭐ ${item.cost}</button>`)
+                  }
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 pt-1">
+            <button type="button" onclick="window.cycleRoomTheme(); window.openLabShop(currentShopFilter);" class="btn-3d bg-[#FFF6D6] py-3 rounded-2xl font-game text-base text-[#593A22]">🎨 벽지 바꾸기</button>
+            <button type="button" onclick="window.closeModal()" class="btn-3d bg-white py-3 rounded-2xl font-game text-base text-[#593A22]">완료</button>
+          </div>
+        </div>
+      `);
+    };
+
+    window.equipGuideOutfit = function (id) {
+      SoundFX.click();
+      state.guideOutfit = id;
+      saveState();
+      showToast('조수 모자를 변경했어요! ✨');
+      window.openLabShop(currentShopFilter);
+    };
+
+    window.buyShopItem = function (id) {
+      const item = SHOP_ITEMS.find(x => x.id === id);
+      if (!item) return;
+      if (!state.ownedItems) state.ownedItems = ['leaf_pot', 'outfit_grad'];
+      if (!state.placedItems) state.placedItems = [...state.ownedItems];
+      if (state.ownedItems.includes(id)) return;
+      if (state.stars < item.cost) {
+        SoundFX.wrong();
+        showToast(`별이 ${item.cost - state.stars}개 부족해요! 게임을 플레이해 모아보세요.`);
+        return;
+      }
+      state.stars -= item.cost;
+      state.ownedItems.push(id);
+      if (item.category === 'outfit') {
+        state.guideOutfit = id;
+      } else if (!state.placedItems.includes(id)) {
+        state.placedItems.push(id);
+      }
+      SoundFX.fanfare();
+      saveState();
+      showToast(`${item.icon} [${item.name}] 구매 완료!`);
+      if (item.category === 'character') {
+        window.openCharacterShop(id);
+      } else {
+        window.openLabShop(currentShopFilter);
+      }
+    };
+
+    window.openHelpModal = function () {
+      SoundFX.click();
+      openModal(`
+        <div class="space-y-3.5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-game text-2xl text-[#593A22]">❓ MEMORY LAB 안내</h3>
+            <button type="button" onclick="window.closeModal()" class="text-sm font-extrabold text-[#636E72]">닫기 ✕</button>
+          </div>
+          <div class="space-y-2 text-xs sm:text-sm font-semibold text-[#4A3525]">
+            <div class="bg-[#FFF8F9] border-2 border-[#F5A8B8] rounded-xl p-2.5"><strong>🎮 게임하기:</strong> 시퀀스 패턴과 카드 위치 매칭으로 작업·시공간 기억력을 훈련합니다.</div>
+            <div class="bg-[#FFFDF4] border-2 border-[#F3C969] rounded-xl p-2.5"><strong>📖 학습하기:</strong> 수능 영단어 60어휘(워드마스터·어휘끝)와 인지과학 개념 퀴즈를 학습합니다.</div>
+            <div class="bg-[#F4FBF4] border-2 border-[#9AD89B] rounded-xl p-2.5"><strong>🗓️ 복습하기:</strong> 틀린 영단어와 개념을 모은 오답 노트로 반복 인출 훈련을 합니다.</div>
+            <div class="bg-[#F8F5FE] border-2 border-[#C4AEE8] rounded-xl p-2.5"><strong>📈 분석하기:</strong> 영역별 능력치 차트, 과학 실험 비교 결과, 획득 배지를 확인합니다.</div>
+          </div>
+          <button type="button" onclick="window.closeModal()" class="btn-3d bg-[#58D6A3] w-full py-2.5 rounded-2xl font-game text-base">알겠어요!</button>
+        </div>
+      `);
+    };
+
+    window.openActivityPicker = function () {
+      SoundFX.click();
+      openModal(`
+        <div class="space-y-3.5">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-[11px] font-extrabold bg-[#FFF6D6] border border-[#2D3436] px-2.5 py-0.5 rounded-full">MEMORY LAB QUICK PICK</span>
+              <h3 class="font-game text-2xl text-[#593A22] mt-1">어떤 활동을 시작할까요?</h3>
+            </div>
+            <button type="button" onclick="window.closeModal()" class="text-sm font-extrabold text-[#636E72]">닫기 ✕</button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-left">
+            <button type="button" onclick="window.closeModal(); window.openGameSetup('sequence', false)"
+              class="btn-3d bg-[#FFF8F9] border-[#F5A8B8] p-3 rounded-2xl hover:bg-[#FFE8EE]">
+              <div class="font-game text-base text-[#593A22]">🎹 시퀀스 패턴 랩</div>
+              <div class="text-[11px] font-bold text-[#636E72] mt-0.5">작업 기억 · 3×3 / 4×4 신호 순서</div>
+            </button>
+
+            <button type="button" onclick="window.closeModal(); window.openGameSetup('matching', false)"
+              class="btn-3d bg-[#FFFDF9] border-[#FF8C69] p-3 rounded-2xl hover:bg-[#FFE8E0]">
+              <div class="font-game text-base text-[#593A22]">🧩 카드 위치 매칭</div>
+              <div class="text-[11px] font-bold text-[#636E72] mt-0.5">시공간 기억 · 연속 스테이지 짝 맞추기</div>
+            </button>
+
+            <button type="button" onclick="window.closeModal(); window.openGameSetup('vocab', false)"
+              class="btn-3d bg-[#FFFDF4] border-[#F3C969] p-3 rounded-2xl hover:bg-[#FFF6D6]">
+              <div class="font-game text-base text-[#593A22]">🔤 수능 영단어 마스터</div>
+              <div class="text-[11px] font-bold text-[#636E72] mt-0.5">워드마스터 · 어휘끝 60어휘 학습</div>
+            </button>
+
+            <button type="button" onclick="window.closeModal(); window.openGameSetup('semantic', false)"
+              class="btn-3d bg-[#F8F5FE] border-[#C4AEE8] p-3 rounded-2xl hover:bg-[#EFE8FF]">
+              <div class="font-game text-base text-[#593A22]">🔮 키워드 연상 퀴즈</div>
+              <div class="text-[11px] font-bold text-[#636E72] mt-0.5">인지과학 핵심 개념 암기 & 퀴즈</div>
+            </button>
+
+            <button type="button" onclick="window.closeModal(); window.openGameSetup('vocab', true)"
+              class="btn-3d bg-[#F4FBF4] border-[#9AD89B] p-3 rounded-2xl hover:bg-[#E3F9F1]">
+              <div class="font-game text-base text-[#593A22]">🗓️ 오답 복습 클리닉</div>
+              <div class="text-[11px] font-bold text-[#636E72] mt-0.5">틀린 영단어(${state.vocabWrong.length}) · 개념(${state.semanticWrong.length}) 복습</div>
+            </button>
+
+            <button type="button" onclick="window.closeModal(); window.switchTab('lab')"
+              class="btn-3d bg-[#E0F2FE]/60 border-[#38BDF8] p-3 rounded-2xl hover:bg-[#E0F2FE]">
+              <div class="font-game text-base text-[#593A22]">🔬 기억력 과학 실험실</div>
+              <div class="text-[11px] font-bold text-[#636E72] mt-0.5">청킹 효과 · 시각 vs 언어 기억 실험</div>
+            </button>
+          </div>
+        </div>
+      `);
+    };
+
+    /***************************************************************************
+     * 3. 게임 설정 모달 (난이도 선택 + 수능 영단어 단어장 선택)
+     ***************************************************************************/
+    let pendingGame = { type: 'sequence', isReview: false };
+
+    window.selectDifficulty = function (diffKey) {
+      SoundFX.click();
+      state.difficulty = diffKey;
+      saveState();
+      ['easy', 'normal', 'hard'].forEach(k => {
+        const btn = document.getElementById(`modal-diff-${k}`);
+        if (!btn) return;
+        if (k === diffKey) {
+          btn.classList.remove('bg-white', 'opacity-70');
+          btn.classList.add(DIFF_CONFIG[k].bg, 'ring-2', 'ring-[#2D3436]');
+        } else {
+          btn.classList.remove('bg-[#E3F9F1]', 'bg-[#FFF6D6]', 'bg-[#FFE8E0]', 'ring-2', 'ring-[#2D3436]');
+          btn.classList.add('bg-white', 'opacity-70');
+        }
+      });
+      const desc = document.getElementById('modal-diff-desc');
+      if (desc) desc.textContent = DIFF_CONFIG[diffKey].desc;
+      updateRoundInfoText();
+    };
+
+    window.selectVocabBook = function (bookKey) {
+      SoundFX.click();
+      state.vocabBook = bookKey;
+      saveState();
+      ['all', 'wordmaster', 'eohwikkeut'].forEach(k => {
+        const btn = document.getElementById(`modal-book-${k}`);
+        if (!btn) return;
+        if (k === bookKey) {
+          btn.classList.remove('bg-white', 'opacity-70');
+          btn.classList.add('bg-[#E0F2FE]', 'ring-2', 'ring-[#2D3436]');
+        } else {
+          btn.classList.remove('bg-[#E0F2FE]', 'ring-2', 'ring-[#2D3436]');
+          btn.classList.add('bg-white', 'opacity-70');
+        }
+      });
+    };
+
+    function updateRoundInfoText() {
+      const el = document.getElementById('modal-round-info');
+      if (!el) return;
+      const d = state.difficulty;
+      const infoMap = {
+        sequence: {
+          easy: '총 5라운드 · 3×3 그리드 · 표준 점멸 속도',
+          normal: '총 7라운드 · 3×3 그리드 · 빠른 점멸 속도',
+          hard: '총 10라운드 · 4×4 16칸 확장 그리드 · 초고속 점멸'
+        },
+        matching: {
+          easy: '연속 2스테이지 (4쌍 → 6쌍) · 미리보기 4초',
+          normal: '연속 3스테이지 (6쌍 × 3회) · 미리보기 3초',
+          hard: '연속 4스테이지 (6쌍 → 8쌍) · 미리보기 2.5초'
+        },
+        semantic: {
+          easy: '총 5라운드 · 암기 7초 · 4지선다',
+          normal: '총 8라운드 · 암기 6초 · 4지선다',
+          hard: '총 10라운드 · 암기 5초 · 5지선다 심화'
+        },
+        vocab: {
+          easy: '총 6라운드 · 영→한 핵심 뜻 맞추기 · 문제당 13초',
+          normal: '총 8라운드 · 영→한 + 한→영 역추론 · 문제당 10초',
+          hard: '총 10라운드 · 영→한 + 한→영 + 독해 빈칸 추론 · 문제당 8초'
+        }
+      };
+      el.textContent = `📌 라운드 구성: ${infoMap[pendingGame.type][d]}`;
+    }
+
+    window.openGameSetup = function (gameType, isReview = false) {
+      SoundFX.click();
+      if (gameType === 'semantic' && isReview && state.semanticWrong.length === 0) {
+        openModal(`
+          <div class="text-center space-y-4">
+            <div class="text-5xl">🎉</div>
+            <h3 class="font-game text-2xl">개념 오답 노트가 비어 있어요!</h3>
+            <p class="text-sm text-[#636E72]">현재 복습할 오답이 없습니다. 먼저 '학습 시작'으로 개념 퀴즈에 도전해 보세요!</p>
+            <button type="button" onclick="window.closeModal()" class="btn-3d bg-[#58D6A3] w-full py-3 rounded-2xl font-game text-lg">확인</button>
+          </div>
+        `);
+        return;
+      }
+
+      if (gameType === 'vocab' && isReview && state.vocabWrong.length === 0) {
+        openModal(`
+          <div class="text-center space-y-4">
+            <div class="text-5xl">🏆</div>
+            <h3 class="font-game text-2xl">영단어 오답 노트가 비어 있어요!</h3>
+            <p class="text-sm text-[#636E72]">틀린 영단어가 없습니다. 단어장 학습에서 새로운 수능 어휘를 정복해 보세요!</p>
+            <button type="button" onclick="window.closeModal()" class="btn-3d bg-[#FFD147] w-full py-3 rounded-2xl font-game text-lg">확인</button>
+          </div>
+        `);
+        return;
+      }
+
+      pendingGame = { type: gameType, isReview };
+
+      const meta = {
+        sequence: { title: '① 시퀀스 패턴 랩', icon: '🎹', bg: 'bg-[#E3F9F1]', btnBg: 'bg-[#58D6A3]', tag: '작업 기억력' },
+        matching: { title: '② 카드 위치 매칭', icon: '🧩', bg: 'bg-[#FFE8E0]', btnBg: 'bg-[#FF8C69]', tag: '시공간 기억력' },
+        semantic: { title: isReview ? '③ 개념 오답 집중 복습' : '③ 키워드 연상 퀴즈', icon: '🔮', bg: 'bg-[#EFE8FF]', btnBg: 'bg-[#A67CFF] text-white', tag: '의미 기억력' },
+        vocab: { title: isReview ? '④ 영단어 오답 클리닉' : '④ 수능 영단어 마스터 랩', icon: '🔤', bg: 'bg-[#FFF6D6]', btnBg: 'bg-[#FFD147]', tag: '수능 어휘력' }
+      }[gameType];
+
+      const curDiff = state.difficulty || 'normal';
+      const curBook = state.vocabBook || 'all';
+
+      const bookSelector = (gameType === 'vocab' && !isReview) ? `
+        <div class="bg-[#E0F2FE]/60 border-2 border-[#2D3436] rounded-2xl p-3 space-y-2">
+          <div class="text-xs font-extrabold text-[#2D3436]">📚 단어장 선택</div>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button type="button" id="modal-book-all" onclick="window.selectVocabBook('all')"
+              class="btn-3d py-2 px-1 rounded-xl text-xs font-extrabold ${curBook === 'all' ? 'bg-[#E0F2FE] ring-2 ring-[#2D3436]' : 'bg-white opacity-70'}">
+              전체 통합<br><span class="text-[10px] font-normal">(60어휘)</span>
+            </button>
+            <button type="button" id="modal-book-wordmaster" onclick="window.selectVocabBook('wordmaster')"
+              class="btn-3d py-2 px-1 rounded-xl text-xs font-extrabold ${curBook === 'wordmaster' ? 'bg-[#E0F2FE] ring-2 ring-[#2D3436]' : 'bg-white opacity-70'}">
+              워드마스터<br><span class="text-[10px] font-normal">수능 2000</span>
+            </button>
+            <button type="button" id="modal-book-eohwikkeut" onclick="window.selectVocabBook('eohwikkeut')"
+              class="btn-3d py-2 px-1 rounded-xl text-xs font-extrabold ${curBook === 'eohwikkeut' ? 'bg-[#E0F2FE] ring-2 ring-[#2D3436]' : 'bg-white opacity-70'}">
+              어휘끝 수능<br><span class="text-[10px] font-normal">1등급 심화</span>
+            </button>
+          </div>
+        </div>
+      ` : '';
+
+      openModal(`
+        <div class="space-y-3.5">
+          <div class="${meta.bg} border-2 border-[#2D3436] rounded-2xl p-3.5 flex items-center justify-between">
+            <div>
+              <span class="text-[11px] font-extrabold bg-white px-2.5 py-0.5 rounded-full border border-[#2D3436]">${meta.tag}</span>
+              <h3 class="font-game text-2xl mt-1">${meta.title}</h3>
+            </div>
+            <span class="text-4xl">${meta.icon}</span>
+          </div>
+
+          ${bookSelector}
+
+          <div class="bg-[#FFFDF9] border-2 border-[#2D3436] rounded-2xl p-3 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-[#2D3436]">🎚️ 난이도 선택</span>
+              <span class="text-[11px] font-bold text-[#0284C7]">XP 보상 배율 적용</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              ${['easy', 'normal', 'hard'].map(k => {
+                const c = DIFF_CONFIG[k];
+                const act = curDiff === k;
+                return `
+                  <button type="button" id="modal-diff-${k}" onclick="window.selectDifficulty('${k}')"
+                    class="btn-3d py-2 px-2 rounded-xl text-center ${act ? `${c.bg} ring-2 ring-[#2D3436]` : 'bg-white opacity-70'}">
+                    <div class="font-game text-base">${c.name}</div>
+                    <div class="text-[10px] font-extrabold text-[#2D3436]/80">XP ${c.mult.toFixed(1)}x</div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            <p id="modal-diff-desc" class="text-[11px] font-bold text-[#636E72]">${DIFF_CONFIG[curDiff].desc}</p>
+            <p id="modal-round-info" class="text-xs font-extrabold text-[#059669] bg-[#E3F9F1]/70 px-2.5 py-1.5 rounded-xl border border-[#58D6A3]"></p>
+          </div>
+
+          <div class="flex gap-2.5 pt-1">
+            <button type="button" onclick="window.closeModal()" class="btn-3d bg-white flex-1 py-3 rounded-2xl font-game text-base">취소</button>
+            <button type="button" onclick="window.startSelectedGame()" class="btn-3d ${meta.btnBg} flex-2 px-6 py-3 rounded-2xl font-game text-lg">도전 시작!</button>
+          </div>
+        </div>
+      `);
+
+      updateRoundInfoText();
+    };
+
+    /***************************************************************************
+     * 4. 게임 엔진 공통 컨트롤러
+     ***************************************************************************/
+    let gameCtx = {
+      type: 'sequence',
+      isReview: false,
+      diff: 'normal',
+      score: 0,
+      combo: 0,
+      maxCombo: 0,
+      correct: 0,
+      attempts: 0
+    };
+
+    window.startSelectedGame = function () {
+      window.closeModal();
+      clearTimers();
+
+      gameCtx = {
+        type: pendingGame.type,
+        isReview: pendingGame.isReview,
+        diff: state.difficulty || 'normal',
+        score: 0,
+        combo: 0,
+        maxCombo: 0,
+        correct: 0,
+        attempts: 0
+      };
+
+      window.switchTab('game');
+
+      const dCfg = DIFF_CONFIG[gameCtx.diff];
+      const tag = document.getElementById('hud-diff-tag');
+      if (tag) {
+        tag.textContent = `${dCfg.name} ${dCfg.mult.toFixed(1)}x`;
+        tag.className = `${dCfg.bg} border-2 border-[#2D3436] px-2.5 py-1 rounded-xl font-game text-xs sm:text-sm`;
+      }
+      document.getElementById('hud-timer-pill')?.classList.add('hidden');
+      setHUD(1, 5, 0, 0, 0);
+
+      const arena = document.getElementById('game-arena');
+      let cnt = 3;
+      setMascotMood('thinking', `READY · ${dCfg.name}`, '심호흡하고 집중해 보자!');
+      SoundFX.click();
+      if (arena) arena.innerHTML = `<div class="font-game text-7xl text-[#FF8C69] animate-bounce">${cnt}</div>`;
+
+      const iv = addInterval(() => {
+        cnt--;
+        if (cnt > 0) {
+          SoundFX.click();
+          if (arena) arena.innerHTML = `<div class="font-game text-7xl text-[#FFD147] animate-bounce">${cnt}</div>`;
+        } else if (cnt === 0) {
+          SoundFX.correct();
+          if (arena) arena.innerHTML = `<div class="font-game text-6xl text-[#10B981]">START!</div>`;
+        } else {
+          clearInterval(iv);
+          if (gameCtx.type === 'sequence') startSequenceGame();
+          if (gameCtx.type === 'matching') startMatchingGame();
+          if (gameCtx.type === 'semantic') startSemanticGame();
+          if (gameCtx.type === 'vocab') startVocabGame();
+        }
+      }, 500);
+    };
+
+    window.exitGame = function () {
+      SoundFX.click();
+      clearTimers();
+      window.switchTab('home');
+    };
+
+    function setHUD(round, total, combo, score, pct) {
+      const rEl = document.getElementById('hud-round');
+      const cEl = document.getElementById('hud-combo');
+      const sEl = document.getElementById('hud-score');
+      const pEl = document.getElementById('hud-progress');
+      if (rEl) rEl.textContent = `${round}/${total}`;
+      if (cEl) cEl.textContent = combo;
+      if (sEl) sEl.textContent = score;
+      if (pEl) pEl.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+    }
+
+    function setMascotMood(mood, phase, text) {
+      const avatar = document.getElementById('game-mascot-avatar');
+      const badge = document.getElementById('game-phase-badge');
+      const msg = document.getElementById('game-mascot-text');
+      if (badge) badge.textContent = phase;
+      if (msg) msg.textContent = text;
+      if (!avatar) return;
+
+      avatar.classList.remove('anim-happy', 'anim-sad');
+      void avatar.offsetWidth;
+
+      if (mood === 'happy') {
+        avatar.textContent = '🤩';
+        avatar.style.backgroundColor = '#E3F9F1';
+        if (badge) badge.className = 'text-xs font-extrabold text-[#059669] uppercase tracking-wider';
+        avatar.classList.add('anim-happy');
+      } else if (mood === 'sad') {
+        avatar.textContent = '💦';
+        avatar.style.backgroundColor = '#FFE8E0';
+        if (badge) badge.className = 'text-xs font-extrabold text-[#DC2626] uppercase tracking-wider';
+        avatar.classList.add('anim-sad');
+        const shell = document.getElementById('game-card-shell');
+        if (shell) {
+          shell.classList.remove('anim-shake');
+          void shell.offsetWidth;
+          shell.classList.add('anim-shake');
+        }
+      } else {
+        avatar.textContent = '🤓';
+        avatar.style.backgroundColor = '#FFB7C5';
+        if (badge) badge.className = 'text-xs font-extrabold text-[#0284C7] uppercase tracking-wider';
+      }
+    }
+
+    function recordTrial(isCorrect, basePts = 100) {
+      gameCtx.attempts++;
+      state.totalAttempts++;
+      if (isCorrect) {
+        gameCtx.correct++;
+        state.totalCorrect++;
+        gameCtx.combo++;
+        gameCtx.maxCombo = Math.max(gameCtx.maxCombo, gameCtx.combo);
+        gameCtx.score += basePts + (gameCtx.combo - 1) * 20;
+        SoundFX.correct();
+        if (gameCtx.maxCombo >= 4) grantBadge('combo_4');
+      } else {
+        gameCtx.combo = 0;
+        SoundFX.wrong();
+      }
+    }
+
+    function completeCurrentGame() {
+      clearTimers();
+      SoundFX.fanfare();
+
+      const dCfg = DIFF_CONFIG[gameCtx.diff];
+      const acc = gameCtx.attempts > 0 ? Math.round((gameCtx.correct / gameCtx.attempts) * 100) : 100;
+      const xpEarned = Math.round((Math.max(25, Math.round(gameCtx.score / 12)) + 20) * dCfg.mult);
+      const starsEarned = (acc >= 85 ? 4 : 2) + (gameCtx.diff === 'hard' ? 2 : gameCtx.diff === 'normal' ? 1 : 0);
+
+      const ds = state.diffStats[gameCtx.diff];
+      if (ds) {
+        ds.plays += 1;
+        ds.best = Math.max(ds.best, gameCtx.score);
+      }
+
+      const boost = gameCtx.diff === 'hard' ? 3 : gameCtx.diff === 'normal' ? 2 : 1;
+      if (gameCtx.type === 'sequence') state.abilities.working = Math.min(99, state.abilities.working + boost);
+      if (gameCtx.type === 'matching') state.abilities.spatial = Math.min(99, state.abilities.spatial + boost);
+      if (gameCtx.type === 'semantic') {
+        state.abilities.semantic = Math.min(99, state.abilities.semantic + boost);
+        if (gameCtx.isReview) progressMission('m3', 1);
+      }
+      if (gameCtx.type === 'vocab') {
+        state.abilities.vocab = Math.min(99, state.abilities.vocab + boost);
+        progressMission('m2', 1);
+        if (gameCtx.isReview) progressMission('m3', 1);
+        if (state.vocabMastered.length >= 15) grantBadge('vocab_15');
+      }
+      state.abilities.focus = Math.min(99, state.abilities.focus + 1);
+
+      progressMission('m1', 1);
+      grantBadge('first_play');
+      if (gameCtx.diff === 'hard' && acc >= 60) grantBadge('hard_clear');
+      grantRewards(xpEarned, starsEarned);
+
+      openModal(`
+        <div class="text-center space-y-4">
+          <div class="flex items-center justify-center gap-2">
+            <span class="bg-[#FFF6D6] border-2 border-[#2D3436] px-3 py-0.5 rounded-full text-xs font-extrabold">TRAINING COMPLETE</span>
+            <span class="${dCfg.bg} border-2 border-[#2D3436] px-3 py-0.5 rounded-full text-xs font-extrabold">${dCfg.name} ${dCfg.mult.toFixed(1)}x</span>
+          </div>
+          <div class="text-5xl">🏆</div>
+          <h3 class="font-game text-2xl sm:text-3xl">트레이닝 결과 리포트</h3>
+          <div class="grid grid-cols-3 gap-2 bg-[#FFFDF9] border-2 border-[#2D3436] rounded-2xl p-3">
+            <div>
+              <div class="text-xs font-bold text-[#636E72]">최종 점수</div>
+              <div class="font-game text-xl text-[#0284C7]">${gameCtx.score}</div>
+            </div>
+            <div>
+              <div class="text-xs font-bold text-[#636E72]">정확도</div>
+              <div class="font-game text-xl text-[#059669]">${acc}%</div>
+            </div>
+            <div>
+              <div class="text-xs font-bold text-[#636E72]">최대 콤보</div>
+              <div class="font-game text-xl text-[#EA580C]">${gameCtx.maxCombo}🔥</div>
+            </div>
+          </div>
+          <div class="bg-[#E3F9F1] border-2 border-[#58D6A3] rounded-2xl py-2.5 font-game text-lg flex items-center justify-center gap-4">
+            <span>획득 보상:</span>
+            <span class="text-[#D97706]">⭐ +${starsEarned}</span>
+            <span class="text-[#059669]">✨ +${xpEarned} XP</span>
+          </div>
+          <div class="flex gap-2.5 pt-1">
+            <button type="button" onclick="window.closeModal(); window.switchTab('home')" class="btn-3d bg-white flex-1 py-3 rounded-2xl font-game text-base">로비로</button>
+            <button type="button" onclick="window.startSelectedGame()" class="btn-3d bg-[#58D6A3] flex-1 py-3 rounded-2xl font-game text-base">다시 도전 🔄</button>
+          </div>
+        </div>
+      `);
+    }
+
+    /***************************************************************************
+     * 5. 게임 ① 시퀀스 패턴 랩 (3x3 및 어려움 4x4, 5R/7R/10R)
+     ***************************************************************************/
+    let seqData = { round: 1, maxRounds: 5, gridSize: 9, delay: 600, seq: [], step: 0, locked: true };
+
+    const PAD_STYLES = [
+      { bg: '#E3F9F1', icon: '🧬' }, { bg: '#FFF6D6', icon: '⚡' }, { bg: '#FFE8E0', icon: '🧪' }, { bg: '#E0F2FE', icon: '💧' },
+      { bg: '#EFE8FF', icon: '🔮' }, { bg: '#FFEDD5', icon: '🔥' }, { bg: '#DCFCE7', icon: '🌿' }, { bg: '#FCE7F3', icon: '🧠' },
+      { bg: '#CFFAFE', icon: '💎' }, { bg: '#FEF3C7', icon: '🌟' }, { bg: '#D1FAE5', icon: '🍀' }, { bg: '#FFE4E6', icon: '🎯' },
+      { bg: '#E0E7FF', icon: '🚀' }, { bg: '#FEF9C3', icon: '🔔' }, { bg: '#FED7AA', icon: '🧲' }, { bg: '#BAE6FD', icon: '🛰️' }
+    ];
+
+    function startSequenceGame() {
+      const cfg = {
+        easy: { maxRounds: 5, gridSize: 9, delay: 620 },
+        normal: { maxRounds: 7, gridSize: 9, delay: 500 },
+        hard: { maxRounds: 10, gridSize: 16, delay: 400 }
+      }[gameCtx.diff];
+
+      seqData = { round: 1, maxRounds: cfg.maxRounds, gridSize: cfg.gridSize, delay: cfg.delay, seq: [], step: 0, locked: true };
+
+      const is4x4 = seqData.gridSize === 16;
+      const arena = document.getElementById('game-arena');
+      if (arena) {
+        arena.innerHTML = `
+          <div class="grid ${is4x4 ? 'grid-cols-4 max-w-sm' : 'grid-cols-3 max-w-xs sm:max-w-sm'} gap-2.5 sm:gap-3 w-full mx-auto">
+            ${PAD_STYLES.slice(0, seqData.gridSize).map((p, idx) => `
+              <button type="button" id="seq-pad-${idx}" onclick="window.onSequencePadClick(${idx})"
+                style="background-color:${p.bg};"
+                class="seq-pad aspect-square rounded-2xl flex items-center justify-center ${is4x4 ? 'text-2xl sm:text-3xl' : 'text-3xl sm:text-4xl'}">
+                ${p.icon}
+              </button>
+            `).join('')}
+          </div>
+        `;
+      }
+      playSequenceRound();
+    }
+
+    function playSequenceRound() {
+      seqData.step = 0;
+      seqData.locked = true;
+      setHUD(seqData.round, seqData.maxRounds, gameCtx.combo, gameCtx.score, ((seqData.round - 1) / seqData.maxRounds) * 100);
+
+      const len = Math.min(12, seqData.round + (gameCtx.diff === 'hard' ? 3 : 2));
+      seqData.seq = Array.from({ length: len }, () => Math.floor(Math.random() * seqData.gridSize));
+      setMascotMood('thinking', `MEMORIZE (${len}개 신호)`, '반짝이는 신경 신호의 순서를 눈으로 따라가 봐!');
+
+      let i = 0;
+      const stepFn = () => {
+        if (i >= seqData.seq.length) {
+          seqData.locked = false;
+          setMascotMood('thinking', 'YOUR TURN!', '방금 본 순서대로 타일을 눌러줘!');
+          return;
+        }
+        flashPad(seqData.seq[i]);
+        i++;
+        addTimeout(stepFn, seqData.delay);
+      };
+      addTimeout(stepFn, 450);
+    }
+
+    function flashPad(idx) {
+      const el = document.getElementById(`seq-pad-${idx}`);
+      if (!el) return;
+      SoundFX.pad(idx);
+      el.classList.add('lit');
+      addTimeout(() => el.classList.remove('lit'), Math.max(200, seqData.delay - 220));
+    }
+
+    window.onSequencePadClick = function (idx) {
+      if (seqData.locked) return;
+      flashPad(idx);
+
+      if (idx === seqData.seq[seqData.step]) {
+        seqData.step++;
+        if (seqData.step === seqData.seq.length) {
+          seqData.locked = true;
+          recordTrial(true, 110 + seqData.round * 20);
+          if (seqData.round >= 7) grantBadge('seq_7');
+          setHUD(seqData.round, seqData.maxRounds, gameCtx.combo, gameCtx.score, (seqData.round / seqData.maxRounds) * 100);
+          setMascotMood('happy', 'PERFECT!', '완벽한 작업 기억 재현이야!');
+          if (seqData.round >= seqData.maxRounds) {
+            addTimeout(completeCurrentGame, 800);
+          } else {
+            seqData.round++;
+            addTimeout(playSequenceRound, 900);
+          }
+        }
+      } else {
+        seqData.locked = true;
+        recordTrial(false);
+        setHUD(seqData.round, seqData.maxRounds, gameCtx.combo, gameCtx.score, (seqData.round / seqData.maxRounds) * 100);
+        setMascotMood('sad', '순서 불일치!', '아쉽다! 다음 라운드에서 다시 집중해 보자!');
+        if (seqData.round >= seqData.maxRounds) {
+          addTimeout(completeCurrentGame, 900);
+        } else {
+          seqData.round++;
+          addTimeout(playSequenceRound, 1000);
+        }
+      }
+    };
+
+    /***************************************************************************
+     * 6. 게임 ② 카드 위치 매칭 (연속 스테이지 2~4회, 4쌍~8쌍)
+     ***************************************************************************/
+    let matchData = { stage: 1, totalStages: 3, previewMs: 3000, cards: [], openIdx: [], matchedPairs: 0, totalPairs: 6, locked: true };
+    const MATCH_EMOJIS = ['🔬', '🧬', '🔭', '⚗️', '🧲', '🪐', '🔋', '🛰️'];
+
+    function startMatchingGame() {
+      const cfg = {
+        easy: { totalStages: 2, previewMs: 3800 },
+        normal: { totalStages: 3, previewMs: 3000 },
+        hard: { totalStages: 4, previewMs: 2400 }
+      }[gameCtx.diff];
+
+      matchData.stage = 1;
+      matchData.totalStages = cfg.totalStages;
+      matchData.previewMs = cfg.previewMs;
+      setupMatchingStage();
+    }
+
+    function setupMatchingStage() {
+      let pairs = 6;
+      if (gameCtx.diff === 'easy') pairs = matchData.stage === 1 ? 4 : 6;
+      if (gameCtx.diff === 'hard') pairs = matchData.stage <= 2 ? 6 : 8;
+
+      const chosen = [...MATCH_EMOJIS].sort(() => Math.random() - 0.5).slice(0, pairs);
+      matchData.cards = [...chosen, ...chosen].sort(() => Math.random() - 0.5).map((icon, idx) => ({ idx, icon, matched: false }));
+      matchData.openIdx = [];
+      matchData.matchedPairs = 0;
+      matchData.totalPairs = pairs;
+      matchData.locked = true;
+
+      setHUD(matchData.stage, matchData.totalStages, gameCtx.combo, gameCtx.score, ((matchData.stage - 1) / matchData.totalStages) * 100);
+      drawMatchingGrid(true);
+      setMascotMood('thinking', `STAGE ${matchData.stage}/${matchData.totalStages} 스캔`, `${(matchData.previewMs / 1000).toFixed(1)}초 동안 카드 위치를 사진처럼 기억해!`);
+
+      addTimeout(() => {
+        matchData.locked = false;
+        drawMatchingGrid(false);
+        setMascotMood('thinking', 'FIND PAIRS!', `같은 그림 ${pairs}쌍을 모두 찾아내자!`);
+      }, matchData.previewMs);
+    }
+
+    function drawMatchingGrid(revealAll = false) {
+      const arena = document.getElementById('game-arena');
+      if (!arena) return;
+      arena.innerHTML = `
+        <div class="grid grid-cols-4 gap-2 sm:gap-3 w-full max-w-md mx-auto">
+          ${matchData.cards.map(c => {
+            const isUp = revealAll || c.matched || matchData.openIdx.includes(c.idx);
+            const cls = c.matched ? 'face-up matched' : isUp ? 'face-up' : 'face-down';
+            return `
+              <button type="button" onclick="window.onMatchCardClick(${c.idx})"
+                class="match-tile ${cls} aspect-square rounded-2xl flex items-center justify-center text-2xl sm:text-4xl font-game">
+                ${isUp ? c.icon : '<span class="text-[#2D3436]/55">?</span>'}
+              </button>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    window.onMatchCardClick = function (idx) {
+      if (matchData.locked) return;
+      const card = matchData.cards[idx];
+      if (!card || card.matched || matchData.openIdx.includes(idx)) return;
+
+      SoundFX.click();
+      matchData.openIdx.push(idx);
+      drawMatchingGrid(false);
+
+      if (matchData.openIdx.length === 2) {
+        matchData.locked = true;
+        const [a, b] = matchData.openIdx;
+        if (matchData.cards[a].icon === matchData.cards[b].icon) {
+          matchData.cards[a].matched = true;
+          matchData.cards[b].matched = true;
+          matchData.matchedPairs++;
+          matchData.openIdx = [];
+          matchData.locked = false;
+
+          recordTrial(true, 130);
+          const pct = (((matchData.stage - 1) + matchData.matchedPairs / matchData.totalPairs) / matchData.totalStages) * 100;
+          setHUD(matchData.stage, matchData.totalStages, gameCtx.combo, gameCtx.score, pct);
+          setMascotMood('happy', 'MATCHED!', '정확한 시공간 기억력이야!');
+          drawMatchingGrid(false);
+
+          if (matchData.matchedPairs === matchData.totalPairs) {
+            if (matchData.stage >= matchData.totalStages) {
+              addTimeout(completeCurrentGame, 750);
+            } else {
+              matchData.stage++;
+              setMascotMood('happy', 'STAGE CLEAR!', '다음 스테이지 카드를 준비할게!');
+              addTimeout(setupMatchingStage, 900);
+            }
+          }
+        } else {
+          recordTrial(false);
+          const pct = (((matchData.stage - 1) + matchData.matchedPairs / matchData.totalPairs) / matchData.totalStages) * 100;
+          setHUD(matchData.stage, matchData.totalStages, gameCtx.combo, gameCtx.score, pct);
+          setMascotMood('sad', '위치 엇갈림!', '방금 본 위치를 기억했다가 다시 찾아보자!');
+          addTimeout(() => {
+            matchData.openIdx = [];
+            matchData.locked = false;
+            drawMatchingGrid(false);
+          }, 650);
+        }
+      }
+    };
+
+    /***************************************************************************
+     * 7. 게임 ③ 키워드 연상 퀴즈 (5R / 8R / 10R + 개념 오답 복습)
+     ***************************************************************************/
+    let semData = { list: [], idx: 0, batchStart: 0, batchSize: 4, memSec: 6, optCount: 4, locked: false };
+
+    function startSemanticGame() {
+      const cfg = {
+        easy: { total: 5, memSec: 7, optCount: 4 },
+        normal: { total: 8, memSec: 6, optCount: 4 },
+        hard: { total: 10, memSec: 5, optCount: 5 }
+      }[gameCtx.diff];
+
+      const pool = gameCtx.isReview
+        ? [...state.semanticWrong].slice(0, cfg.total)
+        : [...SEMANTIC_ITEMS].sort(() => Math.random() - 0.5).slice(0, cfg.total);
+
+      semData = { list: pool, idx: 0, batchStart: 0, batchSize: Math.min(5, pool.length), memSec: cfg.memSec, optCount: cfg.optCount, locked: false };
+      runSemanticMemorize();
+    }
+
+    function runSemanticMemorize() {
+      const batch = semData.list.slice(semData.batchStart, semData.batchStart + semData.batchSize);
+      let sec = semData.memSec;
+      const pill = document.getElementById('hud-timer-pill');
+      const secEl = document.getElementById('hud-timer-sec');
+      if (pill) pill.classList.remove('hidden');
+      if (secEl) secEl.textContent = sec;
+
+      setMascotMood('thinking', `MEMORIZE (${sec}초 암기)`, `핵심 개념 ${batch.length}쌍의 연결 고리를 머릿속에 새겨봐!`);
+      const arena = document.getElementById('game-arena');
+      if (arena) {
+        arena.innerHTML = `
+          <div class="w-full space-y-2">
+            ${batch.map(it => `
+              <div class="bg-[#EFE8FF]/65 border-2 border-[#2D3436] rounded-2xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                <div class="flex items-center gap-2">
+                  <span class="bg-[#A67CFF] text-white text-[11px] font-extrabold px-2 py-0.5 rounded-lg">${it.cat}</span>
+                  <span class="font-game text-base sm:text-lg">${it.term}</span>
+                </div>
+                <span class="text-xs sm:text-sm font-bold text-[#4A4E69]">➡ ${it.pair}</span>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      const iv = addInterval(() => {
+        sec--;
+        if (secEl) secEl.textContent = sec;
+        if (sec <= 0) {
+          clearInterval(iv);
+          if (pill) pill.classList.add('hidden');
+          renderSemanticQuiz();
+        }
+      }, 1000);
+    }
+
+    function renderSemanticQuiz() {
+      semData.locked = false;
+      const target = semData.list[semData.idx];
+      setHUD(semData.idx + 1, semData.list.length, gameCtx.combo, gameCtx.score, (semData.idx / semData.list.length) * 100);
+      setMascotMood('thinking', `QUIZ ${semData.idx + 1}/${semData.list.length}`, '이 개념과 짝지어진 올바른 설명을 선택해 줘!');
+
+      const distractors = SEMANTIC_ITEMS.filter(x => x.term !== target.term).sort(() => Math.random() - 0.5).slice(0, semData.optCount - 1);
+      const opts = [target, ...distractors].sort(() => Math.random() - 0.5);
+
+      const arena = document.getElementById('game-arena');
+      if (arena) {
+        arena.innerHTML = `
+          <div class="w-full max-w-xl space-y-3">
+            <div class="bg-[#EFE8FF] border-2.5 border-[#2D3436] rounded-2xl p-4 text-center">
+              <div class="text-xs font-extrabold mb-1">Q. 다음 개념과 연결된 설명은?</div>
+              <div class="font-game text-2xl sm:text-3xl">${target.term}</div>
+            </div>
+            <div class="grid grid-cols-1 gap-2">
+              ${opts.map((o, i) => `
+                <button type="button" onclick="window.onSemanticAnswer(${i})" data-term="${o.term.replace(/"/g, '&quot;')}"
+                  id="sem-opt-${i}"
+                  class="btn-3d bg-white text-left p-3 rounded-2xl font-bold text-xs sm:text-sm hover:bg-[#EFE8FF]/50">
+                  <span class="inline-block w-6 h-6 rounded-full bg-[#FFF6D6] border border-[#2D3436] text-center text-xs leading-5 mr-2 font-game">${i + 1}</span>
+                  ${o.pair}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    window.onSemanticAnswer = function (optIdx) {
+      if (semData.locked) return;
+      semData.locked = true;
+      const btn = document.getElementById(`sem-opt-${optIdx}`);
+      const chosenTerm = btn ? btn.getAttribute('data-term') : '';
+      const target = semData.list[semData.idx];
+
+      if (chosenTerm === target.term) {
+        recordTrial(true, 125);
+        setMascotMood('happy', 'EXACT RECALL!', '정답! 의미 기억 네트워크가 단단하게 연결되었어!');
+        if (gameCtx.isReview) {
+          state.semanticWrong = state.semanticWrong.filter(x => x.term !== target.term);
+          saveState();
+        }
+      } else {
+        recordTrial(false);
+        setMascotMood('sad', '개념 오답 노트에 저장됨!', '오답 노트에 자동 등록했으니 나중에 다시 정복하자!');
+        if (!state.semanticWrong.some(x => x.term === target.term)) {
+          state.semanticWrong.push(target);
+          saveState();
+        }
+      }
+
+      semData.idx++;
+      if (semData.idx >= semData.list.length) {
+        setHUD(semData.list.length, semData.list.length, gameCtx.combo, gameCtx.score, 100);
+        addTimeout(completeCurrentGame, 850);
+      } else if (semData.idx >= semData.batchStart + semData.batchSize) {
+        semData.batchStart = semData.idx;
+        addTimeout(runSemanticMemorize, 850);
+      } else {
+        addTimeout(renderSemanticQuiz, 800);
+      }
+    };
+
+    /***************************************************************************
+     * 8. 게임 ④ 수능 영단어 마스터 랩 (워드마스터 수능 2000 & 어휘끝 수능)
+     ***************************************************************************/
+    let vocabData = { list: [], idx: 0, secLimit: 10, timerId: null, locked: false };
+
+    function startVocabGame() {
+      const cfg = {
+        easy: { total: 6, secLimit: 13 },
+        normal: { total: 8, secLimit: 10 },
+        hard: { total: 10, secLimit: 8 }
+      }[gameCtx.diff];
+
+      let pool = [];
+      if (gameCtx.isReview) {
+        pool = [...state.vocabWrong];
+      } else {
+        const book = state.vocabBook || 'all';
+        pool = book === 'all' ? [...VOCAB_ITEMS] : VOCAB_ITEMS.filter(v => v.book === book);
+      }
+
+      const selected = pool.sort(() => Math.random() - 0.5).slice(0, cfg.total).map((item, i) => {
+        let qMode = 'en2ko';
+        if (gameCtx.diff === 'normal' && i % 2 === 1) qMode = 'ko2en';
+        if (gameCtx.diff === 'hard') {
+          if (i % 3 === 1) qMode = 'ko2en';
+          if (i % 3 === 2) qMode = 'context';
+        }
+        return { ...item, qMode };
+      });
+
+      vocabData = { list: selected, idx: 0, secLimit: cfg.secLimit, timerId: null, locked: false };
+      renderVocabQuestion();
+    }
+
+    function renderVocabQuestion() {
+      if (vocabData.timerId) clearInterval(vocabData.timerId);
+      vocabData.locked = false;
+
+      const cur = vocabData.list[vocabData.idx];
+      setHUD(vocabData.idx + 1, vocabData.list.length, gameCtx.combo, gameCtx.score, (vocabData.idx / vocabData.list.length) * 100);
+
+      let sec = vocabData.secLimit;
+      const pill = document.getElementById('hud-timer-pill');
+      const secEl = document.getElementById('hud-timer-sec');
+      if (pill) pill.classList.remove('hidden');
+      if (secEl) secEl.textContent = sec;
+
+      const bookName = cur.book === 'wordmaster' ? '워드마스터 수능 2000' : '어휘끝 수능 1등급';
+      const modeTitle = {
+        en2ko: '영단어 ➡ 핵심 뜻 맞추기',
+        ko2en: '핵심 뜻 ➡ 영단어 역추론',
+        context: '수능 독해 예문 빈칸 추론'
+      }[cur.qMode];
+
+      setMascotMood('thinking', `${modeTitle}`, `💡 어원·연상 힌트: ${cur.hint}`);
+
+      const distractors = VOCAB_ITEMS.filter(v => v.word !== cur.word).sort(() => Math.random() - 0.5).slice(0, 3);
+      const opts = [cur, ...distractors].sort(() => Math.random() - 0.5);
+
+      let cardHeader = '';
+      if (cur.qMode === 'en2ko') {
+        cardHeader = `
+          <div class="text-xs font-extrabold text-[#B45309] mb-1">[${bookName} · ${cur.pos}]</div>
+          <div class="font-game text-3xl sm:text-4xl text-[#2D3436] tracking-wide">${cur.word}</div>
+        `;
+      } else if (cur.qMode === 'ko2en') {
+        cardHeader = `
+          <div class="text-xs font-extrabold text-[#B45309] mb-1">[${bookName} · ${cur.pos}] 다음 뜻의 영단어는?</div>
+          <div class="font-game text-2xl sm:text-3xl text-[#2D3436]">"${cur.meaning}"</div>
+        `;
+      } else {
+        cardHeader = `
+          <div class="text-xs font-extrabold text-[#B45309] mb-1">[${bookName} · 독해 문맥 추론] 빈칸에 알맞은 단어는?</div>
+          <div class="font-bold text-sm sm:text-base bg-white/85 p-3 rounded-xl border border-[#2D3436]/20 mt-1">"${cur.context}"</div>
+          <div class="text-xs font-bold text-[#4A4E69] mt-1.5">뜻 힌트: ${cur.meaning}</div>
+        `;
+      }
+
+      const arena = document.getElementById('game-arena');
+      if (arena) {
+        arena.innerHTML = `
+          <div class="w-full max-w-xl space-y-3.5">
+            <div class="bg-[#FFF6D6] border-2.5 border-[#2D3436] rounded-2xl p-4 text-center">
+              ${cardHeader}
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${opts.map((o, i) => {
+                const txt = cur.qMode === 'en2ko'
+                  ? `<span class="text-xs font-extrabold text-[#636E72] mr-1">[${o.pos}]</span> ${o.meaning}`
+                  : `<span class="font-game text-lg">${o.word}</span>`;
+                return `
+                  <button type="button" onclick="window.onVocabAnswer('${o.word}')"
+                    class="btn-3d bg-white text-left p-3.5 rounded-2xl font-bold text-sm hover:bg-[#FFF6D6]/60 flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-full bg-[#E0F2FE] border border-[#2D3436] text-center text-xs leading-5 flex-shrink-0 font-game">${i + 1}</span>
+                    <span class="flex-1">${txt}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      vocabData.timerId = addInterval(() => {
+        sec--;
+        if (secEl) secEl.textContent = sec;
+        if (sec <= 0) {
+          clearInterval(vocabData.timerId);
+          window.onVocabAnswer('__TIMEOUT__');
+        }
+      }, 1000);
+    }
+
+    window.onVocabAnswer = function (chosenWord) {
+      if (vocabData.locked) return;
+      vocabData.locked = true;
+      if (vocabData.timerId) clearInterval(vocabData.timerId);
+      document.getElementById('hud-timer-pill')?.classList.add('hidden');
+
+      const target = vocabData.list[vocabData.idx];
+      if (chosenWord === target.word) {
+        recordTrial(true, 120);
+        setMascotMood('happy', 'VOCAB MASTER!', `"${target.word} (${target.meaning})" 장기 기억 저장 완료!`);
+        if (!state.vocabMastered.includes(target.word)) {
+          state.vocabMastered.push(target.word);
+        }
+        if (gameCtx.isReview) {
+          state.vocabWrong = state.vocabWrong.filter(v => v.word !== target.word);
+        }
+        saveState();
+      } else {
+        recordTrial(false);
+        const prefix = chosenWord === '__TIMEOUT__' ? '시간 초과!' : '오답!';
+        setMascotMood('sad', `${prefix} 정답: ${target.word}`, `뜻: "${target.meaning}" → 영단어 오답 노트에 저장했어!`);
+        if (!state.vocabWrong.some(v => v.word === target.word)) {
+          state.vocabWrong.push(target);
+          saveState();
+        }
+      }
+
+      vocabData.idx++;
+      if (vocabData.idx >= vocabData.list.length) {
+        setHUD(vocabData.list.length, vocabData.list.length, gameCtx.combo, gameCtx.score, 100);
+        addTimeout(completeCurrentGame, 1000);
+      } else {
+        addTimeout(renderVocabQuestion, 1050);
+      }
+    };
+
+    /***************************************************************************
+     * 9. 기억력 과학 실험실 (실험 01 청킹 / 실험 02 시각 vs 언어 / 실험 03 초두·신근)
+     ***************************************************************************/
+    let expState = {};
+
+    window.startExperiment = function (type) {
+      SoundFX.click();
+      clearTimers();
+      document.getElementById('lab-cards-grid')?.classList.add('hidden');
+      const ws = document.getElementById('lab-workspace');
+      if (ws) ws.classList.remove('hidden');
+
+      if (type === 'chunking') {
+        const n1 = Array.from({ length: 12 }, () => Math.floor(Math.random() * 10)).join('');
+        const n2 = Array.from({ length: 12 }, () => Math.floor(Math.random() * 10)).join('');
+        expState = { type: 'chunking', n1, n2, acc1: 0, acc2: 0 };
+        stepChunking1();
+      } else if (type === 'modality') {
+        expState = {
+          type: 'modality',
+          words: ['망원경', '나침반', '모래시계', '열쇠', '자석', '현미경'],
+          wordFake: ['연필', '우산', '책가방', '시계', '가위', '컵'],
+          icons: ['🚀', '🎸', '🥑', '⚓', '🎲', '🧭'],
+          iconFake: ['🍎', '⚽', '🚲', '☂️', '⏰', '🔔'],
+          picked: new Set(),
+          textAcc: 0,
+          visualAcc: 0
+        };
+        stepModality1();
+      } else {
+        const list = ['별빛', '너구리', '텐트', '복숭아', '모닥불', '낚싯대', '나비', '조개', '기타', '풍선', '나뭇잎', '시계'];
+        const distractors = ['책상', '볼펜', '지우개', '컵', '우산', '신발'];
+        expState = { type: 'serial', list, distractors, picked: new Set() };
+        stepSerialShow();
+      }
+    };
+
+    window.toggleExpPick = function (btn, val) {
+      SoundFX.click();
+      if (!expState.picked) expState.picked = new Set();
+      if (expState.picked.has(val)) {
+        expState.picked.delete(val);
+        btn.classList.remove('bg-[#E3F9F1]', 'ring-2', 'ring-[#059669]');
+        btn.classList.add('bg-white');
+      } else {
+        if (expState.picked.size >= 6) {
+          showToast('최대 6개까지만 선택할 수 있어요!');
+          return;
+        }
+        expState.picked.add(val);
+        btn.classList.remove('bg-white');
+        btn.classList.add('bg-[#E3F9F1]', 'ring-2', 'ring-[#059669]');
+      }
+      const cntEl = document.getElementById('exp-pick-cnt');
+      if (cntEl) cntEl.textContent = expState.picked.size;
+    };
+
+    window.toggleSerialPick = function (btn, word) {
+      SoundFX.click();
+      if (!expState.picked) expState.picked = new Set();
+      if (expState.picked.has(word)) {
+        expState.picked.delete(word);
+        btn.classList.remove('bg-[#FFF6D6]', 'ring-2', 'ring-[#D97706]');
+        btn.classList.add('bg-white');
+      } else {
+        expState.picked.add(word);
+        btn.classList.remove('bg-white');
+        btn.classList.add('bg-[#FFF6D6]', 'ring-2', 'ring-[#D97706]');
+      }
+      const cntEl = document.getElementById('serial-pick-cnt');
+      if (cntEl) cntEl.textContent = expState.picked.size;
+    };
+
+    function stepSerialShow() {
+      const ws = document.getElementById('lab-workspace');
+      let idx = 0;
+      const showNext = () => {
+        if (idx >= expState.list.length) {
+          stepSerialRecall();
+          return;
+        }
+        SoundFX.click();
+        ws.innerHTML = `
+          <div class="text-center space-y-4">
+            <span class="bg-[#FFE8E0] border-2 border-[#2D3436] px-3 py-1 rounded-full text-xs font-extrabold">순서대로 기억하기 (${idx + 1} / ${expState.list.length})</span>
+            <h3 class="font-game text-lg text-[#636E72]">단어가 하나씩 지나갑니다. 집중해서 보세요!</h3>
+            <div class="bg-[#FFFDF5] border-3 border-[#8A6A4B] rounded-3xl py-10 px-6 font-game text-4xl sm:text-5xl text-[#593A22]">
+              ${expState.list[idx]}
+            </div>
+          </div>
+        `;
+        idx++;
+        addTimeout(showNext, 900);
+      };
+      showNext();
+    }
+
+    function stepSerialRecall() {
+      const ws = document.getElementById('lab-workspace');
+      expState.picked = new Set();
+      const all = [...expState.list, ...expState.distractors].sort(() => Math.random() - 0.5);
+      ws.innerHTML = `
+        <div class="text-center space-y-4">
+          <span class="bg-[#FFE8E0] border-2 border-[#2D3436] px-3 py-1 rounded-full text-xs font-extrabold">STEP 2 / 2 · 계열 위치 회상</span>
+          <h3 class="font-game text-xl">방금 지나간 단어를 모두 골라보세요! (선택: <span id="serial-pick-cnt">0</span>개)</h3>
+          <div class="grid grid-cols-3 sm:grid-cols-6 gap-2">
+            ${all.map(w => `<button type="button" onclick="window.toggleSerialPick(this, '${w}')" class="btn-3d bg-white py-2.5 px-2 rounded-xl font-bold text-sm">${w}</button>`).join('')}
+          </div>
+          <button type="button" onclick="window.finishSerialExp()" class="btn-3d bg-[#FF8C69] px-8 py-3 rounded-2xl font-game text-lg">U자 곡선 결과 보기 📊</button>
+        </div>
+      `;
+    }
+
+    window.finishSerialExp = function () {
+      SoundFX.fanfare();
+      const list = expState.list;
+      const startItems = list.slice(0, 4);
+      const midItems = list.slice(4, 8);
+      const endItems = list.slice(8, 12);
+
+      const startPct = Math.round((startItems.filter(w => expState.picked.has(w)).length / 4) * 100);
+      const midPct = Math.round((midItems.filter(w => expState.picked.has(w)).length / 4) * 100);
+      const endPct = Math.round((endItems.filter(w => expState.picked.has(w)).length / 4) * 100);
+
+      state.experiments.serial = { start: startPct, mid: midPct, end: endPct };
+      progressMission('m3', 1);
+      grantBadge('lab_pro');
+      grantRewards(50, 4);
+
+      const ws = document.getElementById('lab-workspace');
+      ws.innerHTML = `
+        <div class="text-center space-y-4">
+          <span class="bg-[#FFF6D6] border-2 border-[#2D3436] px-3 py-1 rounded-full text-xs font-extrabold">실험 03 결과 리포트</span>
+          <h3 class="font-game text-2xl sm:text-3xl">초두·신근 효과 검증 완료!</h3>
+          <div class="grid grid-cols-3 gap-3">
+            <div class="bg-[#E3F9F1] border-2 border-[#2D3436] rounded-2xl p-3.5">
+              <div class="text-xs font-bold text-[#636E72]">맨 처음 (초두 효과)</div>
+              <div class="font-game text-3xl text-[#059669] mt-1">${startPct}%</div>
+            </div>
+            <div class="bg-[#FFF6D6] border-2 border-[#2D3436] rounded-2xl p-3.5">
+              <div class="text-xs font-bold text-[#636E72]">중간 구간</div>
+              <div class="font-game text-3xl text-[#D97706] mt-1">${midPct}%</div>
+            </div>
+            <div class="bg-[#E0F2FE] border-2 border-[#2D3436] rounded-2xl p-3.5">
+              <div class="text-xs font-bold text-[#636E72]">맨 끝 (신근 효과)</div>
+              <div class="font-game text-3xl text-[#0284C7] mt-1">${endPct}%</div>
+            </div>
+          </div>
+          <div class="bg-[#FFFDF9] border-2 border-[#2D3436]/20 rounded-2xl p-4 text-left text-sm">
+            <strong>🔬 말랑박사 해석:</strong> 맨 앞 단어는 장기 기억으로 전이되기 쉽고(초두 효과), 맨 끝 단어는 작업 기억에 생생하게 남아(신근 효과) 가운데보다 회상률이 높은 <strong>U자형 계열 위치 곡선</strong>이 나타납니다.
+          </div>
+          <div class="flex gap-2.5">
+            <button type="button" onclick="window.switchTab('lab')" class="btn-3d bg-white flex-1 py-3 rounded-2xl font-game">실험실 목록</button>
+            <button type="button" onclick="window.switchTab('stats')" class="btn-3d bg-[#FFD147] flex-1 py-3 rounded-2xl font-game">학습 리포트 📊</button>
+          </div>
+        </div>
+      `;
+    };
+
+    function stepChunking1() {
+      const ws = document.getElementById('lab-workspace');
+      let sec = 5;
+      ws.innerHTML = `
+        <div class="text-center space-y-4">
+          <span class="bg-[#FFE8E0] border-2 border-[#2D3436] px-3 py-1 rounded-full text-xs font-extrabold">STEP 1 / 2 · 통제 조건 (비구조화)</span>
+          <h3 class="font-game text-2xl">구분 없는 12자리 숫자를 5초간 암기하세요!</h3>
+          <div class="bg-[#FFFDF9] border-2.5 border-[#2D3436] rounded-2xl py-6 px-4 font-mono text-3xl sm:text-4xl font-extrabold tracking-widest">
+            ${expState.n1}
+          </div>
+          <div class="font-game text-xl text-[#DC2626]">남은 시간: <span id="exp-sec">${sec}</span>초</div>
+        </div>
+      `;
+      const iv = addInterval(() => {
+        sec--;
+        const el = document.getElementById('exp-sec');
+        if (el) el.textContent = sec;
+        if (sec <= 0) {
+          clearInterval(iv);
+          ws.innerHTML = `
+            <div class="text-center space-y-4">
+              <span class="bg-[#FFE8E0] border-2 border-[#2D3436] px-3 py-1 rounded-full text-xs font-extrabold">STEP 1 회상 입력</span>
+              <h3 class="font-game text-2xl">기억나는 대로 12자리 숫자를 입력하세요</h3>
+              <input id="exp-in-1" type="tel" maxlength="12" placeholder="숫자 12자리 입력"
+                class="w-full max-w-xs mx-auto block text-center font-mono text-2xl font-bold py-3 px-4 rounded-2xl border-2.5 border-[#2D3436]" />
+              <button type="button" onclick="window.finishChunking1()" class="btn-3d bg-[#FF8C69] px-8 py-3 rounded-2xl font-game text-lg">다음 단계 ▶</button>
+            </div>
+          `;
+        }
+      }, 1000);
+    }
+
+    window.finishChunking1 = function () {
+      SoundFX.click();
+      const val = (document.getElementById('exp-in-1')?.value || '').replace(/\D/g, '');
+      let hit = 0;
+      for (let i = 0; i < 12; i++) if (val[i] === expState.n1[i]) hit++;
+      expState.acc1 = Math.round((hit / 12) * 100);
+      stepChunking2();
+    };
+
+    function stepChunking2() {
+      const ws = document.getElementById('lab-workspace');
+      const grouped = `${expState.n2.slice(0, 4)} - ${expState.n2.slice(4, 8)} - ${expState.n2.slice(8, 12)}`;
+      let sec = 5;
+      ws.innerHTML = `
+        <div class="text-center space-y-4">
+          <span class="bg-[#E3F9F1] border-2 border-[#2D3436] px-3 py-1 rounded-full text-xs font-extrabold">STEP 2 / 2 · 실험 조건 (4자리 청킹)</span>
+          <h3 class="font-game text-2xl">3덩어리(Chunk)로 묶인 숫자를 암기하세요!</h3>
+          <div class="bg-[#E3F9F1]/60 border-2.5 border-[#2D3436] rounded-2xl py-6 px-4 font-mono text-2xl sm:text-4xl font-extrabold tracking-wider text-[#059669]">
+            ${grouped}
+          </div>
+          <div class="font-game text-xl text-[#0284C7]">남은 시간: <span id="exp-sec">${sec}</span>초</div>
+        </div>
+      `;
+      const iv = addInterval(() => {
+        sec--;
+        const el = document.getElementById('exp-sec');
+        if (el) el.textContent = sec;
+        if (sec <= 0) {
+          clearInterval(iv);
+          ws.innerHTML = `
+            <div class="text-center space-y-4">
+              <span class="bg-[#E3F9F1] border-2 border-[#2D3436] px-3 py-1 rounded-full text-xs font-extrabold">STEP 2 회상 입력</span>
+              <h3 class="font-game text-2xl">청킹으로 외운 12자리 숫자를 입력하세요</h3>
+              <input id="exp-in-2" type="tel" maxlength="14" placeholder="숫자 12자리 입력"
+                class="w-full max-w-xs mx-auto block text-center font-mono text-2xl font-bold py-3 px-4 rounded-2xl border-2.5 border-[#2D3436]" />
+              <button type="button" onclick="window.finishChunking2()" class="btn-3d bg-[#58D6A3] px-8 py-3 rounded-2xl font-game text-lg">실험 결과 보기 📊</button>
+            </div>
+          `;
+        }
+      }, 1000);
+    }
+
+    window.finishChunking2 = function () {
+      SoundFX.fanfare();
+      const val = (document.getElementById('exp-in-2')?.value || '').replace(/\D/g, '');
+      let hit = 0;
+      for (let i = 0; i < 12; i++) if (val[i] === expState.n2[i]) hit++;
+      expState.acc2 = Math.round((hit / 12) * 100);
+
+      state.experiments.chunking = { unchunked: expState.acc1, chunked: expState.acc2 };
+      progressMission('m3', 1);
+      grantBadge('lab_pro');
+      grantRewards(50, 4);
+
+      const diff = expState.acc2 - expState.acc1;
+      const ws = document.getElementById('lab-workspace');
+      ws.innerHTML = `
+        <div class="text-center space-y-4">
+          <span class="bg-[#FFF6D6] border-2 border-[#2D3436] px-3 py-1 rounded-full text-xs font-extrabold">실험 01 결과 리포트</span>
+          <h3 class="font-game text-2xl sm:text-3xl">청킹(Chunking) 효과 검증 완료!</h3>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="bg-[#FFE8E0] border-2 border-[#2D3436] rounded-2xl p-4">
+              <div class="text-xs font-bold text-[#636E72]">비구조화 12자리</div>
+              <div class="font-game text-3xl text-[#DC2626] mt-1">${expState.acc1}%</div>
+            </div>
+            <div class="bg-[#E3F9F1] border-2 border-[#2D3436] rounded-2xl p-4">
+              <div class="text-xs font-bold text-[#636E72]">4자리 청킹 구조화</div>
+              <div class="font-game text-3xl text-[#059669] mt-1">${expState.acc2}%</div>
+            </div>
+          </div>
+          <div class="bg-[#FFFDF9] border-2 border-[#2D3436]/20 rounded-2xl p-4 text-left text-sm">
+            <strong>🔬 말랑박사 해석:</strong> ${diff >= 0
+              ? `청킹 적용 시 정확도가 <strong>+${diff}%p</strong> 상승했습니다! 12개 항목을 3개의 의미 덩어리로 압축하여 작업 기억의 한계(7±2)를 극복했습니다.`
+              : `비구조화 조건에서도 뛰어난 집중력을 보였습니다! 정보량이 늘어날수록 청킹의 효율이 더욱 극대화됩니다.`}
+          </div>
+          <div class="flex gap-2.5">
+            <button type="button" onclick="window.switchTab('lab')" class="btn-3d bg-white flex-1 py-3 rounded-2xl font-game">실험실 목록</button>
+            <button type="button" onclick="window.switchTab('stats')" class="btn-3d bg-[#FFD147] flex-1 py-3 rounded-2xl font-game">학습 리포트 📊</button>
+          </div>
+        </div>
+      `;
+    };
+
+    function stepModality1() {
+      const ws = document.getElementById('lab-workspace');
+      let sec = 5;
+      ws.innerHTML = `
+        <div class="text-center space-y-4">
+          <span class="bg-[#EFE8FF] border-2 border-[#2D3436] px-3 py-1 rounded-full text-xs font-extrabold">STEP 1 / 2 · 언어 텍스트 부호화</span>
+          <h3 class="font-game text-2xl">제시된 단어 6개를 5초간 암기하세요!</h3>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 max-w-md mx-auto">
+            ${expState.words.map(w => `<div class="bg-[#EFE8FF]/65 border-2 border-[#2D3436] rounded-2xl py-3.5 px-2 font-game text-xl">${w}</div>`).join('')}
+          </div>
+          <div class="font-game text-xl text-[#7C3AED]">남은 시간: <span id="exp-sec">${sec}</span>초</div>
+        </div>
+      `;
+      const iv = addInterval(() => {
+        sec--;
+        const el = document.getElementById('exp-sec');
+        if (el) el.textContent = sec;
+        if (sec <= 0) {
+          clearInterval(iv);
+          expState.picked = new Set();
+          const all = [...expState.words, ...expState.wordFake].sort(() => Math.random() - 0.5);
+          ws.innerHTML = `
+            <div class="text-center space-y-4">
+              <span class="bg-[#EFE8FF] border-2 border-[#2D3436] px-3 py-1 rounded-full text-xs font-extrabold">STEP 1 회상 테스트</span>
+              <h3 class="font-game text-xl">방금 본 단어 6개를 선택하세요! (<span id="exp-pick-cnt">0</span>/6)</h3>
+              <div class="grid grid-cols-3 sm:grid-cols-4 gap-2 max-w-md mx-auto">
+                ${all.map(w => `<button type="button" onclick="window.toggleExpPick(this, '${w}')" class="btn-3d bg-white py-2.5 px-2 rounded-xl font-bold text-sm">${w}</button>`).join('')}
+              </div>
+              <button type="button" onclick="window.finishModality1()" class="btn-3d bg-[#A67CFF] text-white px-8 py-3 rounded-2xl font-game text-lg">다음 단계 ▶</button>
+            </div>
+          `;
+        }
+      }, 1000);
+    }
+
+    window.finishModality1 = function () {
+      SoundFX.click();
+      let hit = 0;
+      expState.picked.forEach(x => { if (expState.words.includes(x)) hit++; });
+      expState.textAcc = Math.round((hit / 6) * 100);
+      stepModality2();
+    };
+
+    function stepModality2() {
+      const ws = document.getElementById('lab-workspace');
+      let sec = 5;
+      ws.innerHTML = `
+        <div class="text-center space-y-4">
+          <span class="bg-[#E0F2FE] border-2 border-[#2D3436] px-3 py-1 rounded-full text-xs font-extrabold">STEP 2 / 2 · 시각 이미지 부호화</span>
+          <h3 class="font-game text-2xl">제시된 아이콘 6개를 5초간 암기하세요!</h3>
+          <div class="grid grid-cols-3 gap-3 max-w-md mx-auto">
+            ${expState.icons.map(ic => `<div class="bg-[#E0F2FE]/60 border-2 border-[#2D3436] rounded-2xl py-4 text-4xl">${ic}</div>`).join('')}
+          </div>
+          <div class="font-game text-xl text-[#0284C7]">남은 시간: <span id="exp-sec">${sec}</span>초</div>
+        </div>
+      `;
+      const iv = addInterval(() => {
+        sec--;
+        const el = document.getElementById('exp-sec');
+        if (el) el.textContent = sec;
+        if (sec <= 0) {
+          clearInterval(iv);
+          expState.picked = new Set();
+          const all = [...expState.icons, ...expState.iconFake].sort(() => Math.random() - 0.5);
+          ws.innerHTML = `
+            <div class="text-center space-y-4">
+              <span class="bg-[#E0F2FE] border-2 border-[#2D3436] px-3 py-1 rounded-full text-xs font-extrabold">STEP 2 회상 테스트</span>
+              <h3 class="font-game text-xl">방금 본 아이콘 6개를 선택하세요! (<span id="exp-pick-cnt">0</span>/6)</h3>
+              <div class="grid grid-cols-4 gap-2.5 max-w-md mx-auto">
+                ${all.map(ic => `<button type="button" onclick="window.toggleExpPick(this, '${ic}')" class="btn-3d bg-white py-3 rounded-2xl text-3xl">${ic}</button>`).join('')}
+              </div>
+              <button type="button" onclick="window.finishModality2()" class="btn-3d bg-[#58D6A3] px-8 py-3 rounded-2xl font-game text-lg">실험 결과 보기 📊</button>
+            </div>
+          `;
+        }
+      }, 1000);
+    }
+
+    window.finishModality2 = function () {
+      SoundFX.fanfare();
+      let hit = 0;
+      expState.picked.forEach(x => { if (expState.icons.includes(x)) hit++; });
+      expState.visualAcc = Math.round((hit / 6) * 100);
+
+      state.experiments.modality = { text: expState.textAcc, visual: expState.visualAcc };
+      progressMission('m3', 1);
+      grantBadge('lab_pro');
+      grantRewards(50, 4);
+
+      const diff = expState.visualAcc - expState.textAcc;
+      const ws = document.getElementById('lab-workspace');
+      ws.innerHTML = `
+        <div class="text-center space-y-4">
+          <span class="bg-[#FFF6D6] border-2 border-[#2D3436] px-3 py-1 rounded-full text-xs font-extrabold">실험 02 결과 리포트</span>
+          <h3 class="font-game text-2xl sm:text-3xl">시각 vs 언어 기억 비교 완료!</h3>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="bg-[#EFE8FF] border-2 border-[#2D3436] rounded-2xl p-4">
+              <div class="text-xs font-bold text-[#636E72]">텍스트 단어 기억률</div>
+              <div class="font-game text-3xl text-[#7C3AED] mt-1">${expState.textAcc}%</div>
+            </div>
+            <div class="bg-[#E0F2FE] border-2 border-[#2D3436] rounded-2xl p-4">
+              <div class="text-xs font-bold text-[#636E72]">시각 아이콘 기억률</div>
+              <div class="font-game text-3xl text-[#0284C7] mt-1">${expState.visualAcc}%</div>
+            </div>
+          </div>
+          <div class="bg-[#FFFDF9] border-2 border-[#2D3436]/20 rounded-2xl p-4 text-left text-sm">
+            <strong>🔬 말랑박사 해석:</strong> ${diff >= 0
+              ? `시각 이미지 조건에서 <strong>+${diff}%p</strong> 더 높은 회상률을 보였습니다! 그림은 시각 코드와 언어 이름 코드로 이중 저장되는 '그림 우위 효과' 때문입니다.`
+              : `언어적 부호화 능력이 뛰어납니다! 텍스트에 도식·아이콘을 결합하면 학습 효율을 극대화할 수 있습니다.`}
+          </div>
+          <div class="flex gap-2.5">
+            <button type="button" onclick="window.switchTab('lab')" class="btn-3d bg-white flex-1 py-3 rounded-2xl font-game">실험실 목록</button>
+            <button type="button" onclick="window.switchTab('stats')" class="btn-3d bg-[#FFD147] flex-1 py-3 rounded-2xl font-game">학습 리포트 📊</button>
+          </div>
+        </div>
+      `;
+    };
+
+    /***************************************************************************
+     * 10. 캐릭터 진화 · 연구실 방 디오라마 (책상 위 안경 쓴 흰색 캐릭터 제거)
+     ***************************************************************************/
+    function renderCharacterAndRoomVisuals() {
+      const owned = state.ownedItems || ['leaf_pot', 'outfit_grad'];
+      const placed = state.placedItems || owned;
+
+      const xpVal = state.totalXp || 0;
+      const brainStage = xpVal >= 400 ? 3 : xpVal >= 200 ? 2 : 1;
+      const stageName = brainStage === 3 ? '짜글뇌' : brainStage === 2 ? '볼록뇌' : '평평뇌';
+
+      const stageBadgeEl = document.getElementById('brain-stage-badge');
+      if (stageBadgeEl) {
+        stageBadgeEl.textContent = `${stageName} (${xpVal} XP)`;
+      }
+
+      const brainSvgEl = document.getElementById('home-brain-svg');
+      if (brainSvgEl) {
+        const pencilSvg = `
+          <g transform="translate(20, 42) rotate(-26)">
+            <rect x="0" y="0" width="10" height="32" rx="2" fill="#FFD147" stroke="#593A22" stroke-width="2.6" stroke-linejoin="round" />
+            <rect x="0" y="0" width="10" height="7" rx="1.5" fill="#FF9E80" stroke="#593A22" stroke-width="2.4" />
+            <polygon points="0,32 10,32 5,42" fill="#FDE68A" stroke="#593A22" stroke-width="2.4" stroke-linejoin="round" />
+            <polygon points="3.5,39 6.5,39 5,42.5" fill="#593A22" />
+          </g>
+        `;
+        const clipboardSvg = `
+          <g transform="translate(108, 52) rotate(12)">
+            <rect x="0" y="4" width="24" height="30" rx="4" fill="#FFFFFF" stroke="#593A22" stroke-width="2.6" stroke-linejoin="round" />
+            <rect x="6" y="0" width="12" height="7" rx="2" fill="#9E7B56" stroke="#593A22" stroke-width="2.2" />
+            <path d="M6 17 L10 21 L18 12" fill="none" stroke="#10B981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            <line x1="6" y1="26" x2="18" y2="26" stroke="#CBD5E1" stroke-width="2.5" stroke-linecap="round" />
+          </g>
+        `;
+
+        if (brainStage === 1) {
+          brainSvgEl.innerHTML = `
+            ${pencilSvg}
+            <ellipse cx="80" cy="64" rx="42" ry="33" fill="#FFB7C5" stroke="#593A22" stroke-width="4" />
+            <circle cx="67" cy="60" r="2.8" fill="#593A22" />
+            <circle cx="93" cy="60" r="2.8" fill="#593A22" />
+            <circle cx="80" cy="69" r="2.2" fill="#593A22" />
+            ${clipboardSvg}
+          `;
+        } else if (brainStage === 2) {
+          brainSvgEl.innerHTML = `
+            ${pencilSvg}
+            <path d="M38 68 C28 60, 32 38, 48 36 C54 22, 74 22, 80 32 C86 22, 106 22, 112 36 C128 38, 132 60, 122 68 C126 86, 106 98, 80 94 C54 98, 34 86, 38 68 Z"
+                  fill="#FFB7C5" stroke="#593A22" stroke-width="4" stroke-linejoin="round" />
+            <path d="M80 34 Q80 46 80 50" fill="none" stroke="#E57A93" stroke-width="2.4" stroke-linecap="round" />
+            <circle cx="67" cy="60" r="2.8" fill="#593A22" />
+            <circle cx="93" cy="60" r="2.8" fill="#593A22" />
+            <path d="M72 67 Q76 72 80 66 Q84 72 88 67" fill="none" stroke="#593A22" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+            ${clipboardSvg}
+          `;
+        } else {
+          brainSvgEl.innerHTML = `
+            ${pencilSvg}
+            <path d="M36 68 C24 64, 26 50, 36 46 C32 34, 44 24, 56 28 C62 16, 74 16, 80 26 C86 16, 98 16, 104 28 C116 24, 128 34, 124 46 C134 50, 136 64, 124 68 C130 84, 112 98, 96 94 C88 102, 72 102, 64 94 C48 98, 30 84, 36 68 Z"
+                  fill="#FFB7C5" stroke="#593A22" stroke-width="4" stroke-linejoin="round" />
+            <path d="M52 42 Q60 36 68 42 M92 42 Q100 36 108 42 M48 72 Q56 78 64 72 M96 72 Q104 78 112 72" fill="none" stroke="#E57A93" stroke-width="2.5" stroke-linecap="round" />
+            <circle cx="67" cy="60" r="2.8" fill="#593A22" />
+            <circle cx="93" cy="60" r="2.8" fill="#593A22" />
+            <path d="M71 67 Q80 78 89 67" fill="none" stroke="#593A22" stroke-width="2.8" stroke-linecap="round" />
+            ${clipboardSvg}
+            <path d="M132 16 L134 22 L140 24 L134 26 L132 32 L130 26 L124 24 L130 22 Z" fill="#FFD147" stroke="#593A22" stroke-width="1.6" />
+            <path d="M22 92 L24 96 L28 98 L24 100 L22 104 L20 100 L16 98 L20 96 Z" fill="#FFD147" stroke="#593A22" stroke-width="1.6" />
+          `;
+        }
+      }
+
+      const isNeglected = Boolean(state.neglectSimulated) || ((Date.now() - (state.lastActiveAt || Date.now())) > 1000 * 60 * 60 * 24 * 3);
+      const outfit = state.guideOutfit || 'outfit_grad';
+      const cleanBtn = document.getElementById('btn-clean-dust');
+      if (cleanBtn) {
+        if (isNeglected) cleanBtn.classList.remove('hidden');
+        else cleanBtn.classList.add('hidden');
+      }
+
+      const guideSvg = document.getElementById('home-guide-svg');
+      if (guideSvg) {
+        const hatOverlay = isNeglected ? '' : (
+          outfit === 'outfit_santa'
+            ? `<path d="M36 36 C44 10, 86 8, 102 34 Z" fill="#EF4444" stroke="#593A22" stroke-width="3.2" stroke-linejoin="round"/><circle cx="104" cy="35" r="7" fill="#FFFDF9" stroke="#593A22" stroke-width="2.8"/><rect x="34" y="33" width="66" height="8" rx="4" fill="#FFFDF9" stroke="#593A22" stroke-width="2.8"/>`
+            : outfit === 'outfit_cat'
+              ? `<polygon points="36,38 30,14 52,28" fill="#FFFDF9" stroke="#593A22" stroke-width="3.2" stroke-linejoin="round"/><polygon points="76,28 98,14 92,38" fill="#FFFDF9" stroke="#593A22" stroke-width="3.2" stroke-linejoin="round"/><ellipse cx="40" cy="70" rx="6" ry="3.5" fill="#FFB7C5" opacity="0.8"/><ellipse cx="88" cy="70" rx="6" ry="3.5" fill="#FFB7C5" opacity="0.8"/>`
+              : outfit === 'outfit_garden'
+                ? `<path d="M52 28 C44 12, 30 14, 34 24 C42 26, 48 28, 52 28 Z" fill="#68C453" stroke="#593A22" stroke-width="2.4"/><path d="M52 28 C58 10, 74 12, 70 24 C62 26, 56 28, 52 28 Z" fill="#58D6A3" stroke="#593A22" stroke-width="2.4"/><circle cx="34" cy="78" r="5" fill="#FF8FAB" stroke="#593A22" stroke-width="2"/><circle cx="94" cy="76" r="5" fill="#FFD147" stroke="#593A22" stroke-width="2"/>`
+                : `<polygon points="64,12 34,24 64,36 94,24" fill="#3B4252" stroke="#593A22" stroke-width="3" stroke-linejoin="round" /><path d="M46 29 L46 39 C46 43, 82 43, 82 39 L82 29" fill="#3B4252" stroke="#593A22" stroke-width="3" /><line x1="90" y1="26" x2="96" y2="42" stroke="#FFD147" stroke-width="3" stroke-linecap="round" />`
+        );
+
+        const tailOverlay = (!isNeglected && outfit === 'outfit_cat')
+          ? `<path d="M26 84 C8 88, 6 72, 18 70" fill="none" stroke="#593A22" stroke-width="4" stroke-linecap="round"/>`
+          : (!isNeglected && outfit === 'outfit_grad')
+            ? `<line x1="96" y1="74" x2="128" y2="46" stroke="#593A22" stroke-width="4" stroke-linecap="round" /><circle cx="129" cy="45" r="5" fill="#FF8C69" stroke="#593A22" stroke-width="2.5" />`
+            : '';
+
+        const dustOverlay = isNeglected
+          ? `
+            <g>
+              <path d="M22 102 Q42 96 64 103 Q86 96 106 102" fill="none" stroke="#593A22" stroke-width="3.2" stroke-linecap="round"/>
+              <ellipse cx="32" cy="103" rx="10" ry="3.5" fill="#8A7968" opacity="0.55"/>
+              <ellipse cx="96" cy="103" rx="9" ry="3" fill="#8A7968" opacity="0.55"/>
+              <path d="M32 42 L26 30 L38 34 Z" fill="#D6CCC2" stroke="#593A22" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M84 30 L96 22 L94 36 L82 34 Z" fill="#D6CCC2" stroke="#593A22" stroke-width="2" stroke-linejoin="round"/>
+              <circle cx="89" cy="29" r="2.2" fill="#8A7968"/>
+              <path d="M18 54 C10 52, 8 44, 14 44 C18 44, 16 50, 12 48" fill="none" stroke="#593A22" stroke-width="1.8" stroke-linecap="round"/>
+              <circle cx="10" cy="47" r="1.6" fill="#2D3436"/>
+              <path d="M110 46 C120 44, 124 36, 118 36 C114 36, 116 42, 120 40" fill="none" stroke="#593A22" stroke-width="1.8" stroke-linecap="round"/>
+              <circle cx="122" cy="39" r="1.6" fill="#2D3436"/>
+              <g fill="#593A22" opacity="0.72">
+                <circle cx="38" cy="54" r="1.8"/><circle cx="44" cy="46" r="1.5"/>
+                <circle cx="82" cy="45" r="2"/><circle cx="94" cy="58" r="1.6"/>
+                <circle cx="36" cy="80" r="1.8"/><circle cx="46" cy="88" r="1.5"/>
+                <circle cx="84" cy="84" r="2.1"/><circle cx="92" cy="76" r="1.6"/>
+                <circle cx="62" cy="90" r="1.5"/><circle cx="72" cy="86" r="1.4"/>
+              </g>
+              <path d="M40 72 L44 77 M46 42 L50 48 M78 40 L82 46 M88 68 L93 74 M56 84 L60 90 M74 78 L78 83" stroke="#593A22" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
+              <path d="M44 50 L56 54 M72 54 L84 50" fill="none" stroke="#593A22" stroke-width="2.2" stroke-linecap="round"/>
+            </g>
+          `
+          : '';
+
+        guideSvg.innerHTML = `
+          ${tailOverlay}
+          <path d="M26 78 C14 74, 14 54, 28 50 C26 32, 46 24, 60 32 C72 24, 94 28, 98 46 C112 50, 112 72, 98 78 C98 94, 82 104, 64 100 C44 104, 26 94, 26 78 Z"
+                fill="${isNeglected ? '#E2DDD5' : '#FFFFFF'}" stroke="#593A22" stroke-width="4" stroke-linejoin="round" />
+          ${hatOverlay}
+          <circle cx="52" cy="62" r="10" fill="#FFFDF9" stroke="#593A22" stroke-width="3" />
+          <circle cx="76" cy="62" r="10" fill="#FFFDF9" stroke="#593A22" stroke-width="3" />
+          <line x1="62" y1="62" x2="66" y2="62" stroke="#593A22" stroke-width="3" />
+          <circle cx="52" cy="62" r="3.5" fill="#2D3436" />
+          <circle cx="76" cy="62" r="3.5" fill="#2D3436" />
+          <path d="${isNeglected ? 'M56 78 Q64 72 72 78' : 'M58 74 Q64 80 70 74'}" fill="none" stroke="#593A22" stroke-width="3" stroke-linecap="round" />
+          ${dustOverlay}
+        `;
+      }
+
+      const roomEl = document.getElementById('home-room-diorama');
+      if (roomEl) {
+        const theme = ROOM_THEMES.find(t => t.id === (state.roomTheme || 'mint')) || ROOM_THEMES[0];
+        const isNight = theme.id === 'night';
+        const hasPot = placed.includes('leaf_pot');
+        const hasFlask = placed.includes('golden_flask');
+        const hasScope = placed.includes('mini_scope');
+        const hasLamp = placed.includes('star_lamp');
+
+        const roomChars = placed.filter(id => id.startsWith('char_'));
+        const charPositions = [
+          { x: 175, y: 146 },
+          { x: 425, y: 146 },
+          { x: 235, y: 174 },
+          { x: 375, y: 174 },
+          { x: 120, y: 172 },
+          { x: 485, y: 172 }
+        ];
+
+        const charsSvg = roomChars.slice(0, charPositions.length).map((cid, idx) => {
+          const pos = charPositions[idx];
+          const preview = renderShopItemPreviewSvg({ id: cid });
+          const inner = preview.replace(/^<svg[^>]*>/i, '').replace(/<\/svg>$/i, '');
+          return `<g transform="translate(${pos.x}, ${pos.y}) scale(0.75)">${inner}</g>`;
+        }).join('');
+
+        roomEl.innerHTML = `
+          <svg viewBox="0 0 640 210" class="w-full h-auto block">
+            <rect x="0" y="0" width="640" height="145" fill="${theme.wallTop}" />
+            <g fill="${theme.wallStripe}">
+              <rect x="40" y="0" width="24" height="145" />
+              <rect x="120" y="0" width="24" height="145" />
+              <rect x="200" y="0" width="24" height="145" />
+              <rect x="280" y="0" width="24" height="145" />
+              <rect x="360" y="0" width="24" height="145" />
+              <rect x="440" y="0" width="24" height="145" />
+              <rect x="520" y="0" width="24" height="145" />
+              <rect x="600" y="0" width="24" height="145" />
+            </g>
+            <rect x="0" y="137" width="640" height="8" fill="#FFFDF8" stroke="#8A6A4B" stroke-width="2" />
+
+            <rect x="0" y="145" width="640" height="65" fill="${theme.floorTop}" />
+            <g stroke="${theme.floorLine}" stroke-width="2">
+              <line x1="0" y1="166" x2="640" y2="166" />
+              <line x1="0" y1="188" x2="640" y2="188" />
+            </g>
+
+            <ellipse cx="320" cy="178" rx="145" ry="22" fill="#FFFDF7" stroke="#9E7B56" stroke-width="3" />
+
+            <g transform="translate(55, 24)">
+              <rect x="0" y="0" width="96" height="84" rx="14" fill="${theme.windowSky}" stroke="#8A6A4B" stroke-width="4" />
+              ${isNight
+                ? `<circle cx="70" cy="24" r="10" fill="#FFE66D" />`
+                : `<circle cx="26" cy="26" r="11" fill="#FFD147" />`
+              }
+              <line x1="48" y1="0" x2="48" y2="84" stroke="#8A6A4B" stroke-width="3.5" />
+              <line x1="0" y1="42" x2="96" y2="42" stroke="#8A6A4B" stroke-width="3.5" />
+            </g>
+
+            <g transform="translate(465, 26)">
+              <rect x="0" y="0" width="122" height="76" rx="12" fill="#3D6B58" stroke="#8A6A4B" stroke-width="4" />
+              <text x="61" y="26" text-anchor="middle" fill="#FFFDF8" font-size="11" font-weight="800">BRAIN LAB</text>
+              <path d="M32 52 Q46 34 61 52 Q76 34 90 52" fill="none" stroke="#9AE19D" stroke-width="3" stroke-linecap="round" />
+              <circle cx="61" cy="52" r="4" fill="#FFD147" />
+              <rect x="16" y="68" width="24" height="5" rx="2" fill="#FFFFFF" />
+              <rect x="46" y="68" width="20" height="5" rx="2" fill="#FFB7C5" />
+            </g>
+
+            <g transform="translate(225, 114)">
+              <rect x="18" y="24" width="14" height="44" rx="4" fill="#B88655" stroke="#593A22" stroke-width="3" />
+              <rect x="158" y="24" width="14" height="44" rx="4" fill="#B88655" stroke="#593A22" stroke-width="3" />
+              <rect x="0" y="10" width="190" height="18" rx="8" fill="#E3B37D" stroke="#593A22" stroke-width="3" />
+              <rect x="24" y="2" width="38" height="10" rx="3" fill="#FFFDF8" stroke="#593A22" stroke-width="2.2" />
+            </g>
+
+            ${hasLamp ? `
+              <g>
+                <line x1="320" y1="0" x2="320" y2="26" stroke="#593A22" stroke-width="3" />
+                <polygon points="320,18 326,30 339,32 329,41 332,54 320,47 308,54 311,41 301,32 314,30" fill="#FFE066" stroke="#593A22" stroke-width="2.5" stroke-linejoin="round" />
+                <ellipse cx="320" cy="64" rx="45" ry="12" fill="#FFF3B0" opacity="0.45" />
+              </g>
+            ` : ''}
+
+            ${hasFlask ? `
+              <g transform="translate(334, 82)">
+                <polygon points="18,12 28,12 36,36 10,36" fill="#8CE99A" stroke="#593A22" stroke-width="2.3" stroke-linejoin="round" />
+                <rect x="19" y="5" width="8" height="8" rx="2" fill="#E3FAFC" stroke="#593A22" stroke-width="2.2" />
+                <circle cx="50" cy="27" r="10" fill="#FFA8B8" stroke="#593A22" stroke-width="2.3" />
+                <rect x="47" y="10" width="6" height="9" rx="2" fill="#FFF0F3" stroke="#593A22" stroke-width="2.2" />
+                <circle cx="23" cy="0" r="3" fill="#8CE99A" class="anim-bubble" />
+                <circle cx="50" cy="3" r="3.4" fill="#FFA8B8" class="anim-bubble" />
+              </g>
+            ` : ''}
+
+            ${hasPot ? `
+              <g transform="translate(115, 108)">
+                <path d="M24 44 C10 34, 6 18, 22 14 C30 22, 28 34, 24 44 Z" fill="#51CF66" stroke="#3B5238" stroke-width="2.5" />
+                <path d="M28 44 C42 32, 48 16, 32 12 C24 20, 26 34, 28 44 Z" fill="#69DB7C" stroke="#3B5238" stroke-width="2.5" />
+                <path d="M26 42 C20 26, 24 8, 30 6 C35 12, 32 28, 26 42 Z" fill="#40C057" stroke="#3B5238" stroke-width="2.5" />
+                <polygon points="12,42 40,42 36,68 16,68" fill="#E88D67" stroke="#593A22" stroke-width="2.8" stroke-linejoin="round" />
+                <rect x="9" y="38" width="34" height="7" rx="3" fill="#F3A683" stroke="#593A22" stroke-width="2.5" />
+              </g>
+            ` : ''}
+
+            ${hasScope ? `
+              <g transform="translate(476, 98)">
+                <line x1="30" y1="36" x2="14" y2="76" stroke="#593A22" stroke-width="3.5" stroke-linecap="round" />
+                <line x1="30" y1="36" x2="46" y2="76" stroke="#593A22" stroke-width="3.5" stroke-linecap="round" />
+                <line x1="30" y1="36" x2="30" y2="78" stroke="#8A6A4B" stroke-width="3" stroke-linecap="round" />
+                <g transform="rotate(-28 30 30)">
+                  <rect x="8" y="22" width="46" height="14" rx="5" fill="#74C0FC" stroke="#593A22" stroke-width="2.8" />
+                  <rect x="48" y="20" width="10" height="18" rx="3" fill="#FFD147" stroke="#593A22" stroke-width="2.5" />
+                </g>
+              </g>
+            ` : ''}
+
+            ${charsSvg}
+
+            <g transform="translate(14, 184)">
+              <rect x="0" y="0" width="165" height="20" rx="10" fill="#FFFDF8" opacity="0.9" stroke="#8A6A4B" stroke-width="1.5" />
+              <text x="82.5" y="13.5" text-anchor="middle" fill="#593A22" font-size="10.5" font-weight="800">
+                ${theme.name} · 캐릭터 ${roomChars.length}마리 배치
+              </text>
+            </g>
+          </svg>
+        `;
+      }
+    }
+
+    function renderShopItemPreviewSvg(item) {
+      const id = item.id;
+      if (id === 'char_kkatnip') {
+        return `<svg viewBox="0 0 64 64" class="w-12 h-12"><path d="M14 42 C8 40, 8 28, 16 26 C16 16, 26 12, 34 16 C42 12, 52 16, 52 26 C58 28, 58 40, 52 42 C48 50, 18 50, 14 42 Z" fill="#FFFFFF" stroke="#593A22" stroke-width="2.6" stroke-linejoin="round"/><path d="M36 16 C40 8, 50 8, 48 18" fill="#5D7348" stroke="#593A22" stroke-width="2.2"/><circle cx="26" cy="32" r="2.2" fill="#2D3436"/><circle cx="38" cy="32" r="2.2" fill="#2D3436"/><path d="M29 36 Q32 39 35 36" fill="none" stroke="#593A22" stroke-width="2" stroke-linecap="round"/></svg>`;
+      }
+      if (id === 'char_willis') {
+        return `<svg viewBox="0 0 64 64" class="w-12 h-12"><path d="M14 34 C12 20, 24 12, 38 14 C50 14, 54 26, 50 38 C52 48, 38 52, 24 50 C14 48, 12 42, 14 34 Z" fill="#BCE8B8" stroke="#593A22" stroke-width="2.6" stroke-linejoin="round"/><circle cx="26" cy="30" r="2.4" fill="#2D3436"/><circle cx="38" cy="30" r="2.4" fill="#2D3436"/><path d="M28 36 Q32 33 36 36" fill="none" stroke="#593A22" stroke-width="2.2" stroke-linecap="round"/></svg>`;
+      }
+      if (id === 'char_stone') {
+        return `<svg viewBox="0 0 64 64" class="w-12 h-12"><ellipse cx="32" cy="34" rx="20" ry="16" fill="#C4C9CE" stroke="#593A22" stroke-width="2.6"/><circle cx="24" cy="28" r="1.5" fill="#7D858D"/><circle cx="40" cy="38" r="1.8" fill="#7D858D"/><circle cx="28" cy="33" r="1.8" fill="#2D3436"/><circle cx="36" cy="33" r="1.8" fill="#2D3436"/></svg>`;
+      }
+      if (id === 'char_ricecake') {
+        return `<svg viewBox="0 0 64 64" class="w-12 h-12"><path d="M16 34 C16 20, 30 14, 42 18 C46 22, 42 28, 48 30 C50 42, 38 50, 26 48 C18 46, 16 40, 16 34 Z" fill="#A3E4D7" stroke="#593A22" stroke-width="2.6" stroke-linejoin="round"/><circle cx="27" cy="33" r="2.2" fill="#2D3436"/><circle cx="37" cy="33" r="2.2" fill="#2D3436"/><path d="M29 38 Q32 35 35 38" fill="none" stroke="#593A22" stroke-width="2" stroke-linecap="round"/></svg>`;
+      }
+      if (id === 'char_cat') {
+        return `<svg viewBox="0 0 64 64" class="w-12 h-12"><path d="M46 44 C56 44, 58 32, 50 30" fill="none" stroke="#593A22" stroke-width="2.8" stroke-linecap="round"/><polygon points="20,24 18,12 28,20" fill="#FFFDF9" stroke="#593A22" stroke-width="2.4" stroke-linejoin="round"/><polygon points="36,20 46,12 44,24" fill="#FFFDF9" stroke="#593A22" stroke-width="2.4" stroke-linejoin="round"/><ellipse cx="32" cy="36" rx="16" ry="14" fill="#FFFDF9" stroke="#593A22" stroke-width="2.6"/><circle cx="27" cy="34" r="2" fill="#2D3436"/><circle cx="37" cy="34" r="2" fill="#2D3436"/><path d="M30 38 Q32 40 34 38" fill="none" stroke="#593A22" stroke-width="2" stroke-linecap="round"/></svg>`;
+      }
+      if (id === 'char_braincat') {
+        return `<svg viewBox="0 0 64 64" class="w-12 h-12"><path d="M46 44 C56 46, 56 36, 48 34" fill="none" stroke="#593A22" stroke-width="2.8" stroke-linecap="round"/><polygon points="20,24 18,12 28,20" fill="#FFD1DC" stroke="#593A22" stroke-width="2.4" stroke-linejoin="round"/><polygon points="36,20 46,12 44,24" fill="#FFD1DC" stroke="#593A22" stroke-width="2.4" stroke-linejoin="round"/><path d="M16 36 C14 24, 24 18, 32 20 C40 18, 50 24, 48 36 C50 46, 40 50, 32 48 C24 50, 14 46, 16 36 Z" fill="#FFB7C5" stroke="#593A22" stroke-width="2.6"/><circle cx="27" cy="34" r="2" fill="#2D3436"/><circle cx="37" cy="34" r="2" fill="#2D3436"/><path d="M30 39 Q32 41 34 39" fill="none" stroke="#593A22" stroke-width="2" stroke-linecap="round"/></svg>`;
+      }
+      if (id === 'char_dog') {
+        return `<svg viewBox="0 0 64 64" class="w-12 h-12"><ellipse cx="16" cy="34" rx="5" ry="10" transform="rotate(12 16 34)" fill="#A68A64" stroke="#593A22" stroke-width="2.3"/><ellipse cx="48" cy="34" rx="5" ry="10" transform="rotate(-12 48 34)" fill="#C2B29B" stroke="#593A22" stroke-width="2.3"/><circle cx="32" cy="34" r="15" fill="#C2B29B" stroke="#593A22" stroke-width="2.6"/><circle cx="27" cy="32" r="2.2" fill="#2D3436"/><circle cx="37" cy="32" r="2.2" fill="#2D3436"/><circle cx="32" cy="36" r="2.5" fill="#2D3436"/><path d="M29 41 Q32 45 35 41 Z" fill="#FF8FAB" stroke="#593A22" stroke-width="1.6"/></svg>`;
+      }
+      if (id === 'char_choco') {
+        return `<svg viewBox="0 0 64 64" class="w-12 h-12"><circle cx="32" cy="34" r="17" fill="#5C3A28" stroke="#2D3436" stroke-width="2.6"/><circle cx="25" cy="28" r="2" fill="#3E2518"/><circle cx="38" cy="38" r="2.2" fill="#3E2518"/><circle cx="28" cy="34" r="2" fill="#FFFDF8"/><circle cx="36" cy="34" r="2" fill="#FFFDF8"/></svg>`;
+      }
+      if (id === 'char_whitechoco') {
+        return `<svg viewBox="0 0 64 64" class="w-12 h-12"><path d="M16 44 C16 24, 22 16, 32 16 C42 16, 48 24, 48 44 Z" fill="#FFFDF9" stroke="#2D3436" stroke-width="2.6" stroke-linejoin="round"/><path d="M32 22 C35 22, 36 25, 33 26 C30 27, 30 23, 33 23" fill="none" stroke="#D4A373" stroke-width="1.8"/><circle cx="26" cy="34" r="2" fill="#2D3436"/><circle cx="38" cy="34" r="2" fill="#2D3436"/></svg>`;
+      }
+      if (id === 'char_berrychoco') {
+        return `<svg viewBox="0 0 64 64" class="w-12 h-12"><path d="M16 44 C18 24, 24 16, 32 16 C40 16, 46 24, 48 44 Z" fill="#FFADBC" stroke="#2D3436" stroke-width="2.6" stroke-linejoin="round"/><line x1="25" y1="22" x2="28" y2="25" stroke="#FF5D8F" stroke-width="2"/><line x1="36" y1="21" x2="39" y2="24" stroke="#FF5D8F" stroke-width="2"/><circle cx="26" cy="33" r="2.2" fill="#2D3436"/><circle cx="38" cy="33" r="2.2" fill="#2D3436"/><path d="M29 38 Q32 43 35 38 Z" fill="#FF5D8F" stroke="#2D3436" stroke-width="1.6"/></svg>`;
+      }
+      return `<div class="w-12 h-12 rounded-xl bg-[#EEF7E8] border-2 border-[#8A6A4B]/40 flex items-center justify-center text-2xl">${item.icon}</div>`;
+    }
+
+    function renderAllUI() {
+      const reqXp = state.level * 100;
+      const lvlEl = document.getElementById('ui-level');
+      const xpLbl = document.getElementById('ui-xp-label');
+      const xpBar = document.getElementById('ui-xp-bar');
+      const streakEl = document.getElementById('ui-streak');
+      const starsEl = document.getElementById('ui-stars');
+
+      if (lvlEl) lvlEl.textContent = `Lv.${state.level}`;
+      if (xpLbl) xpLbl.textContent = `${state.xp}/${reqXp}`;
+      if (xpBar) xpBar.style.width = `${Math.min(100, (state.xp / reqXp) * 100)}%`;
+      if (streakEl) streakEl.textContent = `${state.streak}일`;
+      if (starsEl) starsEl.textContent = state.stars;
+
+      const ab = state.abilities;
+      const avgBrain = Math.round((ab.working + ab.spatial + ab.semantic + ab.vocab + ab.focus) / 5);
+      const brainIdxEl = document.getElementById('home-brain-idx');
+      const vocabMasEl = document.getElementById('home-vocab-mastered');
+      const semWrongEl = document.getElementById('home-sem-wrong');
+      const vocabWrongEl = document.getElementById('home-vocab-wrong');
+
+      if (brainIdxEl) brainIdxEl.textContent = avgBrain;
+      if (vocabMasEl) vocabMasEl.textContent = state.vocabMastered.length;
+      if (semWrongEl) semWrongEl.textContent = state.semanticWrong.length;
+      if (vocabWrongEl) vocabWrongEl.textContent = state.vocabWrong.length;
+
+      const learnedEl = document.getElementById('home-learned-items');
+      const accEl = document.getElementById('home-recent-acc');
+      const revPctEl = document.getElementById('home-review-pct');
+      const revBarEl = document.getElementById('home-review-bar');
+      const accPct = state.totalAttempts > 0 ? Math.round((state.totalCorrect / state.totalAttempts) * 100) : 82;
+      if (learnedEl) learnedEl.textContent = `${state.totalCorrect + state.vocabMastered.length}개`;
+      if (accEl) accEl.textContent = `${accPct}%`;
+      const revTotal = Math.max(1, state.missions.length);
+      const revDone = state.missions.filter(m => m.done).length;
+      const revPct = Math.round((revDone / revTotal) * 100) || 67;
+      if (revPctEl) revPctEl.textContent = `${revPct}%`;
+      if (revBarEl) revBarEl.style.width = `${revPct}%`;
+
+      const missionBox = document.getElementById('home-missions');
+      if (missionBox) {
+        missionBox.innerHTML = state.missions.map(m => {
+          const pct = Math.min(100, Math.round((m.cur / m.target) * 100));
+          return `
+            <div class="bg-[#FFFDF9] border-2 border-[#8C5A32]/30 rounded-xl p-2 flex items-center justify-between gap-2">
+              <div class="flex-1 min-w-0">
+                <div class="flex justify-between text-[11px] font-extrabold mb-0.5">
+                  <span class="truncate">${m.title}</span>
+                  <span class="text-[#636E72] ml-2">${m.cur}/${m.target}</span>
+                </div>
+                <div class="w-full h-1.5 bg-gray-200 rounded-full overflow-hidden">
+                  <div class="h-full ${m.done ? 'bg-[#10B981]' : 'bg-[#FFD147]'} transition-all duration-300" style="width:${pct}%"></div>
+                </div>
+              </div>
+              <span class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold border border-[#2D3436] ${m.done ? 'bg-[#E3F9F1] text-[#059669]' : 'bg-white text-[#636E72]'} whitespace-nowrap">
+                ${m.done ? '완료 ✔' : `⭐+${m.stars}`}
+              </span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      renderCharacterAndRoomVisuals();
+      renderStatsTab();
+    }
+
+    window.cycleRoomTheme = function () {
+      SoundFX.click();
+      const idx = ROOM_THEMES.findIndex(t => t.id === (state.roomTheme || 'mint'));
+      const next = ROOM_THEMES[(idx + 1) % ROOM_THEMES.length];
+      state.roomTheme = next.id;
+      saveState();
+      showToast(`🎨 벽지를 [${next.name}] 테마로 바꿨어요!`);
+    };
+
+    window.togglePlaceItem = function (id) {
+      SoundFX.click();
+      if (!state.placedItems) state.placedItems = [...(state.ownedItems || ['leaf_pot'])];
+      if (state.placedItems.includes(id)) {
+        state.placedItems = state.placedItems.filter(x => x !== id);
+        showToast('항목을 인벤토리에 보관했어요 📦');
+      } else {
+        state.placedItems.push(id);
+        showToast('연구실에 배치했어요 ✨');
+      }
+      saveState();
+      if (currentShopFilter === 'character') {
+        window.openCharacterShop(previewCharId || id);
+      } else {
+        window.openLabShop(currentShopFilter);
+      }
+    };
+
+    window.previewCharacter = function (charId) {
+      SoundFX.click();
+      previewCharId = charId;
+      window.openCharacterShop(charId);
+    };
+
+    window.openCharacterShop = function (selectedCharId) {
+      SoundFX.click();
+      currentShopFilter = 'character';
+      const owned = state.ownedItems || ['leaf_pot', 'outfit_grad'];
+      const placed = state.placedItems || owned;
+      const chars = SHOP_ITEMS.filter(x => x.category === 'character');
+      const activeId = selectedCharId || previewCharId || (chars[0] && chars[0].id);
+      previewCharId = activeId;
+      const activeChar = chars.find(x => x.id === activeId) || chars[0];
+      const isOwned = owned.includes(activeChar.id);
+      const isPlaced = placed.includes(activeChar.id);
+
+      openModal(`
+        <div class="space-y-4">
+          <div class="flex items-center justify-between gap-3 pb-2 border-b-2 border-[#8A6A4B]/20">
+            <div>
+              <span class="text-[11px] font-extrabold bg-[#EFE8FF] text-[#5B21B6] border border-[#C4AEE8] px-2.5 py-0.5 rounded-full">🐾 캐릭터 쇼룸 & 사전 미리보기</span>
+              <h3 class="font-game text-2xl text-[#593A22] mt-1">방 친구 캐릭터 미리보기</h3>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="window.openLabShop('furniture')" class="btn-3d bg-[#E3F5E4] text-[#3E5C42] px-3 py-1.5 rounded-xl font-game text-xs">🪴 가구 상점</button>
+              <div class="bg-[#FFF6D6] border-2 border-[#8A6A4B] rounded-full px-3.5 py-1.5 font-game text-base">⭐ ${state.stars}</div>
+            </div>
+          </div>
+
+          <div class="bg-gradient-to-b from-[#FFFDF7] to-[#EEF7E8] border-3 border-[#8A6A4B] rounded-3xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div class="w-28 h-28 rounded-3xl bg-white border-3 border-[#8A6A4B] shadow-[0_5px_0_rgba(138,106,75,0.2)] flex items-center justify-center flex-shrink-0 anim-idle">
+                ${renderShopItemPreviewSvg(activeChar).replace('class="w-12 h-12"', 'class="w-24 h-24"')}
+              </div>
+              <div class="text-left space-y-1">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="font-game text-2xl text-[#593A22]">${activeChar.name}</span>
+                  <span class="text-[11px] font-extrabold bg-[#FFF6D6] text-[#8A6A4B] px-2 py-0.5 rounded-full border border-[#8A6A4B]/30">${isOwned ? '보유중' : `가격 ⭐ ${activeChar.cost}`}</span>
+                </div>
+                <p class="text-xs sm:text-sm font-bold text-[#63564B]">${activeChar.desc}</p>
+                <p class="text-[11px] font-extrabold text-[#059669]">구매 후 연구실 바닥에 함께 등장해 연구 분위기를 살려줍니다!</p>
+              </div>
+            </div>
+
+            <div class="flex sm:flex-col gap-2 w-full sm:w-auto flex-shrink-0">
+              ${isOwned
+                ? `<button type="button" onclick="window.togglePlaceItem('${activeChar.id}')"
+                    class="btn-3d ${isPlaced ? 'bg-[#E3F9F1] text-[#059669]' : 'bg-white text-[#593A22]'} px-4 py-2.5 rounded-2xl font-game text-sm whitespace-nowrap">
+                    ${isPlaced ? '방에 배치중 ✓' : '방에 꺼내기'}
+                  </button>`
+                : `<button type="button" onclick="window.buyShopItem('${activeChar.id}')"
+                    class="btn-3d bg-[#FFD147] px-5 py-2.5 rounded-2xl font-game text-base whitespace-nowrap">
+                    ⭐ ${activeChar.cost} 구매하기
+                  </button>`
+              }
+            </div>
+          </div>
+
+          <div>
+            <div class="text-xs font-extrabold text-[#7A6251] mb-2">캐릭터를 눌러서 먼저 구경해 보세요!</div>
+            <div class="grid grid-cols-3 sm:grid-cols-5 gap-2.5">
+              ${chars.map(ch => {
+                const selected = ch.id === activeChar.id;
+                const hasIt = owned.includes(ch.id);
+                return `
+                  <button type="button" onclick="window.previewCharacter('${ch.id}')"
+                    class="rounded-2xl p-2.5 border-2.5 transition-all flex flex-col items-center text-center cursor-pointer ${selected ? 'bg-[#FFF6D6] border-[#593A22] shadow-[0_4px_0_#593A22] -translate-y-0.5' : 'bg-[#FFFDF8] border-[#8A6A4B]/30 hover:bg-[#F7FBF4]'}">
+                    <div class="w-16 h-16 flex items-center justify-center">
+                      ${renderShopItemPreviewSvg(ch).replace('class="w-12 h-12"', 'class="w-14 h-14"')}
+                    </div>
+                    <div class="font-game text-xs text-[#593A22] mt-1 truncate w-full">${ch.name.replace(' 캐릭터', '')}</div>
+                    <div class="text-[10px] font-extrabold mt-0.5 ${hasIt ? 'text-[#059669]' : 'text-[#8A6A4B]'}">${hasIt ? '보유 ✓' : `⭐${ch.cost}`}</div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="flex gap-2.5 pt-1">
+            <button type="button" onclick="window.openLabShop('furniture')" class="btn-3d bg-[#FFF6D6] flex-1 py-2.5 rounded-2xl font-game text-sm">🪴 가구 구매 & 배치</button>
+            <button type="button" onclick="window.closeModal()" class="btn-3d bg-white flex-1 py-2.5 rounded-2xl font-game text-sm">완료</button>
+          </div>
+        </div>
+      `);
+    };
+
+    function renderStatsTab() {
+      const kXp = document.getElementById('stat-total-xp');
+      const kAcc = document.getElementById('stat-avg-acc');
+      const kVoc = document.getElementById('stat-vocab-count');
+      const kBdg = document.getElementById('stat-badge-count');
+
+      const accPct = state.totalAttempts > 0 ? Math.round((state.totalCorrect / state.totalAttempts) * 100) : 82;
+      if (kXp) kXp.textContent = `${state.totalXp} XP`;
+      if (kAcc) kAcc.textContent = `${accPct}%`;
+      if (kVoc) kVoc.textContent = `${state.vocabMastered.length} / 60`;
+      if (kBdg) kBdg.textContent = `${state.badges.length} / ${BADGES_META.length}`;
+
+      const ab = state.abilities;
+      const vals = [ab.working, ab.spatial, ab.semantic, ab.vocab, ab.focus];
+      const labels = ['작업', '시공간', '의미', '영단어', '집중'];
+      const cx = 90, cy = 90, maxR = 62;
+
+      const getPt = (idx, ratio) => {
+        const angle = (-Math.PI / 2) + (idx * 2 * Math.PI / 5);
+        return [cx + Math.cos(angle) * maxR * ratio, cy + Math.sin(angle) * maxR * ratio];
+      };
+
+      const polyOuter = [0, 1, 2, 3, 4].map(i => getPt(i, 1).join(',')).join(' ');
+      const polyMid = [0, 1, 2, 3, 4].map(i => getPt(i, 0.5).join(',')).join(' ');
+      const polyData = vals.map((v, i) => getPt(i, v / 100).join(',')).join(' ');
+
+      const radarBox = document.getElementById('radar-svg-box');
+      if (radarBox) {
+        radarBox.innerHTML = `
+          <svg viewBox="0 0 180 180" class="w-full h-full">
+            <polygon points="${polyOuter}" fill="#FFFDF9" stroke="#2D3436" stroke-width="2" />
+            <polygon points="${polyMid}" fill="none" stroke="#2D3436" stroke-opacity="0.2" stroke-dasharray="3,3" />
+            ${[0, 1, 2, 3, 4].map(i => {
+              const [x, y] = getPt(i, 1);
+              return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#2D3436" stroke-opacity="0.2" />`;
+            }).join('')}
+            <polygon points="${polyData}" fill="#58D6A3" fill-opacity="0.55" stroke="#059669" stroke-width="2.5" />
+            ${vals.map((v, i) => {
+              const [px, py] = getPt(i, v / 100);
+              const [lx, ly] = getPt(i, 1.24);
+              return `
+                <circle cx="${px}" cy="${py}" r="3.5" fill="#2D3436" />
+                <text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="800" fill="#2D3436">${labels[i]}</text>
+              `;
+            }).join('')}
+          </svg>
+        `;
+      }
+
+      const bars = [
+        { name: '🎹 작업 기억력', val: ab.working, col: 'bg-[#58D6A3]' },
+        { name: '🧩 시공간 기억', val: ab.spatial, col: 'bg-[#FF8C69]' },
+        { name: '🔮 의미 연상력', val: ab.semantic, col: 'bg-[#A67CFF]' },
+        { name: '🔤 수능 영단어', val: ab.vocab, col: 'bg-[#FFD147]' },
+        { name: '⚡ 주의 집중력', val: ab.focus, col: 'bg-[#38BDF8]' }
+      ];
+      const barsBox = document.getElementById('ability-bars-box');
+      if (barsBox) {
+        barsBox.innerHTML = bars.map(b => `
+          <div>
+            <div class="flex justify-between text-xs font-extrabold mb-0.5">
+              <span>${b.name}</span>
+              <span>${b.val}점</span>
+            </div>
+            <div class="w-full h-2.5 bg-gray-100 rounded-full overflow-hidden border border-[#2D3436]">
+              <div class="h-full ${b.col}" style="width:${b.val}%"></div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const exp = state.experiments;
+      const ds = state.diffStats;
+      const expBox = document.getElementById('exp-results-box');
+      if (expBox) {
+        expBox.innerHTML = `
+          <div class="bg-[#FFFDF9] border-2 border-[#2D3436]/20 rounded-2xl p-3 space-y-1.5 text-xs font-bold">
+            <div class="font-extrabold text-[#2D3436]">🧪 실험 01: 청킹(Chunking) 효과 비교</div>
+            <div class="flex items-center gap-2">
+              <span class="w-20 text-[#636E72]">비구조화</span>
+              <div class="flex-1 h-3 bg-gray-200 rounded-md overflow-hidden"><div class="h-full bg-[#FF8C69]" style="width:${exp.chunking.unchunked}%"></div></div>
+              <span class="w-9 text-right">${exp.chunking.unchunked}%</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-20 text-[#059669]">청킹 묶음</span>
+              <div class="flex-1 h-3 bg-gray-200 rounded-md overflow-hidden"><div class="h-full bg-[#58D6A3]" style="width:${exp.chunking.chunked}%"></div></div>
+              <span class="w-9 text-right">${exp.chunking.chunked}%</span>
+            </div>
+          </div>
+
+          <div class="bg-[#FFFDF9] border-2 border-[#2D3436]/20 rounded-2xl p-3 space-y-1.5 text-xs font-bold">
+            <div class="font-extrabold text-[#2D3436]">🧪 실험 02: 텍스트 vs 시각 아이콘 비교</div>
+            <div class="flex items-center gap-2">
+              <span class="w-20 text-[#636E72]">텍스트 단어</span>
+              <div class="flex-1 h-3 bg-gray-200 rounded-md overflow-hidden"><div class="h-full bg-[#A67CFF]" style="width:${exp.modality.text}%"></div></div>
+              <span class="w-9 text-right">${exp.modality.text}%</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-20 text-[#0284C7]">시각 아이콘</span>
+              <div class="flex-1 h-3 bg-gray-200 rounded-md overflow-hidden"><div class="h-full bg-[#38BDF8]" style="width:${exp.modality.visual}%"></div></div>
+              <span class="w-9 text-right">${exp.modality.visual}%</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="bg-[#E3F9F1]/60 border border-[#2D3436] rounded-xl p-2">
+              <div class="text-[11px] font-bold">쉬움 (1.0x)</div>
+              <div class="font-game text-base text-[#059669]">${ds.easy.best}점</div>
+              <div class="text-[10px] text-[#636E72]">${ds.easy.plays}회 완주</div>
+            </div>
+            <div class="bg-[#FFF6D6]/70 border border-[#2D3436] rounded-xl p-2">
+              <div class="text-[11px] font-bold">보통 (1.3x)</div>
+              <div class="font-game text-base text-[#D97706]">${ds.normal.best}점</div>
+              <div class="text-[10px] text-[#636E72]">${ds.normal.plays}회 완주</div>
+            </div>
+            <div class="bg-[#FFE8E0]/70 border border-[#2D3436] rounded-xl p-2">
+              <div class="text-[11px] font-bold">어려움 (1.7x)</div>
+              <div class="font-game text-base text-[#DC2626]">${ds.hard.best}점</div>
+              <div class="text-[10px] text-[#636E72]">${ds.hard.plays}회 완주</div>
+            </div>
+          </div>
+        `;
+      }
+
+      const bGrid = document.getElementById('badges-collection-grid');
+      if (bGrid) {
+        bGrid.innerHTML = BADGES_META.map(b => {
+          const ok = state.badges.includes(b.id);
+          return `
+            <div class="border-2.5 border-[#2D3436] rounded-2xl p-3 text-center flex flex-col items-center justify-between ${ok ? 'bg-[#FFFDF9] shadow-[0_4px_0_#2D3436]' : 'bg-gray-100 opacity-50 grayscale'}">
+              <div class="w-12 h-12 rounded-2xl ${ok ? 'bg-[#FFF6D6]' : 'bg-gray-200'} border-2 border-[#2D3436] flex items-center justify-center text-2xl mb-2">
+                ${ok ? b.icon : '🔒'}
+              </div>
+              <div class="font-game text-sm leading-tight mb-1">${b.name}</div>
+              <div class="text-[11px] text-[#636E72] font-medium leading-snug">${b.desc}</div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    window.openResetConfirm = function () {
+      SoundFX.click();
+      openModal(`
+        <div class="text-center space-y-4">
+          <div class="text-4xl">⚠️</div>
+          <h3 class="font-game text-2xl">학습 데이터를 초기화할까요?</h3>
+          <p class="text-sm text-[#636E72]">모든 레벨, XP, 배지 및 실험 기록이 초기 기본값으로 되돌아갑니다.</p>
+          <div class="flex gap-2.5 pt-2">
+            <button type="button" onclick="window.closeModal()" class="btn-3d bg-white flex-1 py-3 rounded-2xl font-game">취소</button>
+            <button type="button" onclick="window.doResetData()" class="btn-3d bg-[#FF8C69] flex-1 py-3 rounded-2xl font-game">초기화</button>
+          </div>
+        </div>
+      `);
+    };
+
+    window.doResetData = function () {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      saveState();
+      window.closeModal();
+      showToast('모든 연구 데이터가 초기화되었습니다.');
+    };
+
+    try {
+      renderAllUI();
+    } catch (err) {
+      console.error('Init error:', err);
+    }
+  </script>
+</body>
+</html>
